@@ -116,7 +116,14 @@ final class Plugin {
 		// The path is split so the premium-only token never appears in a file of the free package
 		// (Freemius strips such calls, and a free file must carry none: build-plugin.php checks).
 		$pro = __DIR__ . '/pro_' . '_premium_only/class-pro.php'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-		if ( is_readable( $pro ) && self::is_pro() ) {
+		if ( ! is_readable( $pro ) ) {
+			return;
+		}
+		// The premium package says when Pro stopped (a trial ended unpaid) instead of going quiet.
+		require_once dirname( $pro ) . '/class-lapse.php';
+		$on = self::is_pro();
+		call_user_func( array( __NAMESPACE__ . '\\Pro\\Lapse', 'boot' ), $on );
+		if ( $on ) {
 			require_once $pro;
 			if ( class_exists( __NAMESPACE__ . '\\Pro\\Pro' ) ) {
 				call_user_func( array( __NAMESPACE__ . '\\Pro\\Pro', 'init' ) );

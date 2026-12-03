@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.6
+Stable tag: 2.15.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,9 @@ No request is made on the chat's behalf until a visitor opens it, and the launch
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.15.7 =
+* When a Pro trial ends unpaid, the plugin now says Pro has stopped, that your settings are kept, and offers the upgrade.
 
 = 2.15.6 =
 * Copy: the Connect to Zinn Digital® tab and this readme now say the hosted Zinn® inbox works on any website, wherever it is hosted. It never needed Zinn Digital® hosting.
