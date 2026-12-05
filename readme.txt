@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.10
+Stable tag: 2.15.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,9 @@ No request is made on the chat's behalf until a visitor opens it, and the launch
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.15.11 =
+* regenerated translation catalogue (main red: wp-pot-check / wp-catalogue-check)
 
 = 2.15.10 =
 * European Portuguese (pt_PT) translation (ANS-259).
