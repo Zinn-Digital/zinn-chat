@@ -1,0 +1,92 @@
+{
+    "translation-revision-date": "2026-12-04T23:52:49+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/discuss.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pt_PT",
+                "plural-forms": "nplurals=3; plural=(((((((0 == 0)) && ((((n == 0)) == 0))) && (((n % 1000000) == 0))) && ((0 == 0))) || ((((0 >= 0 && 0 <= 5)) == 0))) ? 1 : (((n == 1)) && ((0 == 0))) ? 0 : 2);"
+            },
+            "Chat": [
+                "Conversa\u00e7\u00e3o"
+            ],
+            "Ticket": [
+                "Ticket"
+            ],
+            "Cancel": [
+                "Cancelar"
+            ],
+            "Something went wrong. Please try again.": [
+                "Ocorreu um erro. Por favor, tente novamente."
+            ],
+            "Contact": [
+                "Contacto"
+            ],
+            "Article": [
+                "Artigo"
+            ],
+            "%s mentioned you": [
+                "%s mencionou-o"
+            ],
+            "%s replied in a discussion": [
+                "%s respondeu numa discuss\u00e3o"
+            ],
+            "%s reacted to your message": [
+                "%s reagiu \u00e0 sua mensagem"
+            ],
+            "%s assigned a ticket to you": [
+                "%s atribuiu-lhe um pedido de suporte"
+            ],
+            "Notifications": [
+                "Notifica\u00e7\u00f5es"
+            ],
+            "Notifications, %d unread": [
+                "Notifica\u00e7\u00f5es, %d por ler",
+                "Notifica\u00e7\u00f5es, %d por ler",
+                "Notifica\u00e7\u00f5es, %d por ler"
+            ],
+            "Mark all read": [
+                "Marcar tudo como lido"
+            ],
+            "Mentions, replies, reactions and assignments show here.": [
+                "As men\u00e7\u00f5es, respostas, rea\u00e7\u00f5es e atribui\u00e7\u00f5es aparecem aqui."
+            ],
+            "Someone": [
+                "Algu\u00e9m"
+            ],
+            "Discuss with your team\u2026 type @ and a name to mention someone": [
+                "Discuta com a sua equipa\u2026 digite @ e um nome para mencionar algu\u00e9m"
+            ],
+            "Message to your team": [
+                "Mensagem para a sua equipa"
+            ],
+            "Post": [
+                "Artigo"
+            ],
+            "No discussion yet. Only your team sees what is written here.": [
+                "Ainda n\u00e3o h\u00e1 discuss\u00f5es. Apenas a sua equipa v\u00ea o que \u00e9 escrito aqui."
+            ],
+            "In reply to %s": [
+                "Em resposta a %s"
+            ],
+            "Reply": [
+                "Responder"
+            ],
+            "Replying to %s": [
+                "A responder a %s"
+            ],
+            "About this chat": [
+                "Sobre este chat"
+            ],
+            "About this contact": [
+                "Acerca deste contacto"
+            ],
+            "Discuss": [
+                "Discutir"
+            ]
+        }
+    }
+}

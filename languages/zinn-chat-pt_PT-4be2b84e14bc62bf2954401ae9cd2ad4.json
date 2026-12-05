@@ -1,0 +1,420 @@
+{
+    "translation-revision-date": "2026-12-04T23:52:49+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/console.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pt_PT",
+                "plural-forms": "nplurals=3; plural=(((((((0 == 0)) && ((((n == 0)) == 0))) && (((n % 1000000) == 0))) && ((0 == 0))) || ((((0 >= 0 && 0 <= 5)) == 0))) ? 1 : (((n == 1)) && ((0 == 0))) ? 0 : 2);"
+            },
+            "Inbox": [
+                "Caixa de entrada"
+            ],
+            "Tickets": [
+                "Pedidos de suporte"
+            ],
+            "Assistant": [
+                "Assistente"
+            ],
+            "Settings": [
+                "Defini\u00e7\u00f5es"
+            ],
+            "Fix it": [
+                "Corrigir"
+            ],
+            "AI providers": [
+                "Fornecedores de IA"
+            ],
+            "Test the assistant": [
+                "Testar o assistente"
+            ],
+            "Status": [
+                "Estado"
+            ],
+            "Open": [
+                "Abrir"
+            ],
+            "Subject": [
+                "Assunto"
+            ],
+            "Updated": [
+                "Atualizado"
+            ],
+            "Send reply": [
+                "Enviar resposta"
+            ],
+            "Page": [
+                "P\u00e1gina"
+            ],
+            "Opened": [
+                "Aberto"
+            ],
+            "Visitor": [
+                "Visitante"
+            ],
+            "Waiting for customer": [
+                "A aguardar pelo cliente"
+            ],
+            "Solved": [
+                "Resolvido"
+            ],
+            "Closed": [
+                "Fechado"
+            ],
+            "Send": [
+                "Enviar"
+            ],
+            "Cancel": [
+                "Cancelar"
+            ],
+            "End chat": [
+                "Terminar conversa"
+            ],
+            "Something went wrong. Please try again.": [
+                "Ocorreu um erro. Por favor, tente novamente."
+            ],
+            "Details": [
+                "Detalhes"
+            ],
+            "Message": [
+                "Mensagem"
+            ],
+            "Type": [
+                "Tipo"
+            ],
+            "Open a ticket": [
+                "Abrir um pedido de suporte"
+            ],
+            "Order": [
+                "Encomenda"
+            ],
+            "Low": [
+                "Baixo"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "High": [
+                "Alto"
+            ],
+            "Urgent": [
+                "Urgente"
+            ],
+            "%ds": [
+                "%ds"
+            ],
+            "%dm": [
+                "%dm"
+            ],
+            "%dh": [
+                "%dh"
+            ],
+            "Agent": [
+                "Agente"
+            ],
+            "Internal note": [
+                "Nota interna"
+            ],
+            "With the assistant": [
+                "Com o assistente"
+            ],
+            "Waiting for a person": [
+                "A aguardar por uma pessoa"
+            ],
+            "With an agent": [
+                "Com um agente"
+            ],
+            "Left a message": [
+                "Deixou uma mensagem"
+            ],
+            "Away": [
+                "Ausente"
+            ],
+            "Focus mode": [
+                "Modo de concentra\u00e7\u00e3o"
+            ],
+            "Desktop alerts": [
+                "Alertas no ambiente de trabalho"
+            ],
+            "Chat navigation": [
+                "Navega\u00e7\u00e3o do chat"
+            ],
+            "Inboxes": [
+                "Caixas de entrada"
+            ],
+            "All conversations": [
+                "Todas as conversas"
+            ],
+            "Needs a person": [
+                "Precisa de uma pessoa"
+            ],
+            "Help desk": [
+                "Suporte t\u00e9cnico"
+            ],
+            "%d unread": [
+                "%d n\u00e3o lida(s)"
+            ],
+            "Choose a chat on the left. You can open several; each keeps its own draft.": [
+                "Escolha uma conversa \u00e0 esquerda. Pode abrir v\u00e1rias; cada uma mant\u00e9m o seu pr\u00f3prio rascunho."
+            ],
+            "A visitor is waiting": [
+                "Um visitante est\u00e1 a aguardar"
+            ],
+            "Chat #%d": [
+                "Conversa #%d"
+            ],
+            "Nothing here right now.": [
+                "Nada aqui de momento."
+            ],
+            "Visitor #%d": [
+                "Visitante n.\u00ba %d"
+            ],
+            "typing\u2026": [
+                "a escrever\u2026"
+            ],
+            "waiting %s": [
+                "a aguardar %s"
+            ],
+            "%d online": [
+                "%d online"
+            ],
+            "Close tab": [
+                "Fechar separador"
+            ],
+            "Back to the list": [
+                "Voltar \u00e0 lista"
+            ],
+            "Type a reply\u2026 (Enter to send, Shift+Enter for a new line)": [
+                "Escreva uma resposta\u2026 (Prima Enter para enviar, Shift+Enter para uma nova linha)"
+            ],
+            "Send in the visitor's language": [
+                "Enviar no idioma do visitante"
+            ],
+            "Ticket #%d": [
+                "Ticket n.\u00ba %d"
+            ],
+            "Show original": [
+                "Mostrar original"
+            ],
+            "Translate chat": [
+                "Traduzir conversa"
+            ],
+            "Take this chat": [
+                "Aceitar esta conversa"
+            ],
+            "Back to the assistant": [
+                "Voltar ao assistente"
+            ],
+            "Make a ticket": [
+                "Criar um ticket"
+            ],
+            "The visitor's email address": [
+                "O endere\u00e7o de e-mail do visitante"
+            ],
+            "The visitor is typing\u2026": [
+                "O visitante est\u00e1 a escrever\u2026"
+            ],
+            "E-mail them": [
+                "Envie-lhes um e-mail"
+            ],
+            "Subject of the new ticket": [
+                "Assunto do novo pedido de suporte"
+            ],
+            "Earlier chats (%d)": [
+                "Conversas anteriores (%d)"
+            ],
+            "Tickets (%d)": [
+                "Pedidos de suporte (%d)"
+            ],
+            "No earlier chats, tickets or orders.": [
+                "Sem conversas, pedidos de suporte ou encomendas anteriores."
+            ],
+            "New ticket": [
+                "Novo pedido de suporte"
+            ],
+            "Search subject, email or number": [
+                "Pesquisar assunto, e-mail ou n\u00famero"
+            ],
+            "Customer": [
+                "Cliente"
+            ],
+            "Priority": [
+                "Prioridade"
+            ],
+            "Needs attention": [
+                "Requer aten\u00e7\u00e3o"
+            ],
+            "All": [
+                "Todos"
+            ],
+            "No tickets.": [
+                "Sem pedidos de suporte."
+            ],
+            "Page %1$d of %2$d": [
+                "P\u00e1gina %1$d de %2$d"
+            ],
+            "Customer name": [
+                "Nome do cliente"
+            ],
+            "Customer email": [
+                "Email do cliente"
+            ],
+            "Create ticket": [
+                "Criar pedido de suporte"
+            ],
+            "All tickets": [
+                "Todos os pedidos de suporte"
+            ],
+            "Write a reply\u2026": [
+                "Escreva uma resposta\u2026"
+            ],
+            "Internal note (the customer does not see it)": [
+                "Nota interna (o cliente n\u00e3o a v\u00ea)"
+            ],
+            "then: waiting for customer": [
+                "ent\u00e3o: a aguardar cliente"
+            ],
+            "then: solved": [
+                "depois: resolvido"
+            ],
+            "then: keep open": [
+                "depois: manter aberto"
+            ],
+            "#%1$d %2$s": [
+                "#%1$d %2$s"
+            ],
+            "by email": [
+                "por email"
+            ],
+            "internal note": [
+                "nota interna"
+            ],
+            "Channel": [
+                "Canal"
+            ],
+            "Nobody": [
+                "Ningu\u00e9m"
+            ],
+            "Assigned to": [
+                "Atribu\u00eddo a"
+            ],
+            "Order #%1$s \u00b7 %2$s \u00b7 %3$s": [
+                "Encomenda n.\u00ba %1$s \u00b7 %2$s \u00b7 %3$s"
+            ],
+            "Delete ticket": [
+                "Eliminar pedido de suporte"
+            ],
+            "Delete this ticket and all its messages?": [
+                "Eliminar este pedido de suporte e todas as suas mensagens?"
+            ],
+            "Ask what your visitors ask. You see the answer and every page it found, with how well each matched, when it was last updated, and warnings for pages that look out of date. Fix a page, press Re-read, and ask again.": [
+                "Pergunte o que os seus visitantes perguntam. Ver\u00e1 a resposta e todas as p\u00e1ginas encontradas, com o grau de correspond\u00eancia de cada uma, quando foi atualizada pela \u00faltima vez e avisos para p\u00e1ginas que pare\u00e7am desatualizadas. Corrija uma p\u00e1gina, prima Ler novamente e volte a perguntar."
+            ],
+            "For example: What is your returns policy?": [
+                "Por exemplo: Qual \u00e9 a sua pol\u00edtica de devolu\u00e7\u00f5es?"
+            ],
+            "Ask": [
+                "Perguntar"
+            ],
+            "Not updated for over a year": [
+                "N\u00e3o \u00e9 atualizado h\u00e1 mais de um ano"
+            ],
+            "A newer page covers the same subject: %s": [
+                "Uma p\u00e1gina mais recente aborda o mesmo assunto: %s"
+            ],
+            "Re-read \u2713": [
+                "Reler \u2713"
+            ],
+            "Asking\u2026": [
+                "A perguntar\u2026"
+            ],
+            "Outcome: %1$s \u00b7 Search: %2$s \u00b7 Tokens: %3$d in, %4$d out": [
+                "Resultado: %1$s \u00b7 Pesquisa: %2$s \u00b7 Tokens: %3$d de entrada, %4$d de sa\u00edda"
+            ],
+            "by meaning and words": [
+                "por significado e palavras"
+            ],
+            "by words only (no embedding key)": [
+                "apenas por palavras (sem chave de incorpora\u00e7\u00e3o)"
+            ],
+            "nothing indexed": [
+                "nada indexado"
+            ],
+            "The AI is not set up yet or could not answer.": [
+                "A IA ainda n\u00e3o est\u00e1 configurada ou n\u00e3o conseguiu responder."
+            ],
+            "Sources found (%d)": [
+                "Fontes encontradas (%d)"
+            ],
+            "Nothing on the site matched. Add a page that answers this, or check the Site index settings.": [
+                "N\u00e3o foi encontrado nada no site que correspondesse. Adicione uma p\u00e1gina com esta resposta ou verifique as defini\u00e7\u00f5es de Indexa\u00e7\u00e3o do site."
+            ],
+            "Score": [
+                "Pontua\u00e7\u00e3o"
+            ],
+            "Last updated": [
+                "\u00daltima atualiza\u00e7\u00e3o"
+            ],
+            "Passage": [
+                "Passagem"
+            ],
+            "Edit": [
+                "Editar"
+            ],
+            "Re-read": [
+                "Reler novamente"
+            ],
+            "What the assistant has read": [
+                "O que o assistente leu"
+            ],
+            "%1$d pages read \u00b7 %2$d waiting \u00b7 %3$d with errors \u00b7 %4$d passages \u00b7 %5$d understood by meaning": [
+                "%1$d p\u00e1ginas lidas \u00b7 %2$d em espera \u00b7 %3$d com erros \u00b7 %4$d passagens \u00b7 %5$d compreendidas pelo significado"
+            ],
+            "Embedding model: %s": [
+                "Modelo de incorpora\u00e7\u00e3o: %s"
+            ],
+            "No embedding model: search is by words only. Connect Google Gemini, OpenAI, Mistral or OpenRouter to search by meaning.": [
+                "Nenhum modelo de incorpora\u00e7\u00e3o: a pesquisa \u00e9 apenas por palavras. Ligue o Google Gemini, a OpenAI, o Mistral ou o OpenRouter para pesquisar por significado."
+            ],
+            "Building meanings is paused:": [
+                "A cria\u00e7\u00e3o de significados est\u00e1 em pausa:"
+            ],
+            "Re-read the whole site": [
+                "Ler novamente todo o site"
+            ],
+            "Rebuild all meanings": [
+                "Reconstruir todos os significados"
+            ],
+            "Filter by title or address": [
+                "Filtrar por t\u00edtulo ou endere\u00e7o"
+            ],
+            "Read": [
+                "Ler"
+            ],
+            "Waiting": [
+                "A aguardar"
+            ],
+            "Errors": [
+                "Erros"
+            ],
+            "Passages": [
+                "Passagens"
+            ],
+            "by meaning": [
+                "por significado"
+            ],
+            "Rebuild meaning": [
+                "Significado da reconstru\u00e7\u00e3o"
+            ],
+            "Done \u2713": [
+                "Conclu\u00eddo \u2713"
+            ],
+            "Failed": [
+                "Falhou"
+            ]
+        }
+    }
+}
