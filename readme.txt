@@ -5,9 +5,9 @@ Author: Neil Lock — CEO, Zinn Digital® Ltd
 Author URI: https://zinndigital.com
 Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.15.13
+Stable tag: 2.15.14
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,9 @@ No request is made on the chat's behalf until a visitor opens it, and the launch
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.15.14 =
+* Tested up to WordPress 7.2.
 
 = 2.15.13 =
 * Release rebuilt: 2.15.12 was stopped by a visual check on a short-lived test site; no code changed.
