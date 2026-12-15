@@ -106,8 +106,28 @@ final class Rest_Map {
 			),
 			array(
 				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/agent/chat/{id}/translate',
+				'exempt' => 'shows a visitor\'s message in the agent\'s own language, in the agent\'s console',
+			),
+			array(
+				'method' => 'POST',
 				'route'  => '/zinn-chat/v1/agent/chat/{id}/typing',
 				'exempt' => 'a typing indicator: a person\'s keystrokes, not an action',
+			),
+			array(
+				'method' => 'GET',
+				'route'  => '/zinn-chat/v1/agent/discuss',
+				'exempt' => 'the team\'s internal discussion beside a chat, read in the agent console',
+			),
+			array(
+				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/agent/discuss',
+				'exempt' => 'a note one agent writes to the team in the agent console',
+			),
+			array(
+				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/agent/discuss/{id}/react',
+				'exempt' => 'an emoji reaction to a team note',
 			),
 			array(
 				'method'      => 'GET',
@@ -187,6 +207,21 @@ final class Rest_Map {
 						'description' => __( 'ID of one indexed item.', 'zinn-chat' ),
 					),
 				),
+			),
+			array(
+				'method' => 'GET',
+				'route'  => '/zinn-chat/v1/agent/mentionable',
+				'exempt' => 'the @mention picker\'s list of team members',
+			),
+			array(
+				'method' => 'GET',
+				'route'  => '/zinn-chat/v1/agent/notifications',
+				'exempt' => 'the signed-in agent\'s own notification centre',
+			),
+			array(
+				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/agent/notifications/read',
+				'exempt' => 'marks the signed-in agent\'s own notifications read',
 			),
 			array(
 				'method'      => 'POST',
