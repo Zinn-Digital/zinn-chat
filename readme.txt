@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.15.16
+Stable tag: 2.15.17
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,9 @@ No request is made on the chat's behalf until a visitor opens it, and the launch
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.15.17 =
+* The Freemius opt-in notice now re-renders in the site's language once its translations arrive, instead of staying in English.
 
 = 2.15.16 =
 * MCP: the REST map names the agent console and Site Editor routes and the right capability for each tool; Google reCAPTCHA stays untranslated in every language.
