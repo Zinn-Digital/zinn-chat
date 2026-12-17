@@ -358,7 +358,11 @@ final class Rest {
 	 * Which next steps to offer the visitor.
 	 *
 	 * @param array<string, mixed> $conversation Conversation.
-	 * @return array{human: bool, ticket: bool}
+	 * `email`: nobody can answer this chat (no assistant, nobody online), so the widget opens the
+	 * email form at once, even when the site does not take tickets: a visitor is never left with
+	 * only "nobody can answer".
+	 *
+	 * @return array{human: bool, ticket: bool, email: bool}
 	 */
 	private static function offer( array $conversation ): array {
 		$status  = (string) $conversation['status'];
@@ -367,7 +371,44 @@ final class Rest {
 		return array(
 			'human'  => 'bot' === $status && (bool) Settings::get( 'human_enabled', true ),
 			'ticket' => $tickets && ( 'bot' === $status || $waiting || 'offline' === $status ) && 0 === (int) $conversation['ticket_id'],
+			'email'  => self::unanswered( $conversation ),
 		);
+	}
+
+	/**
+	 * Whether nobody can answer this chat now: no assistant, nobody online and no ticket yet.
+	 *
+	 * @param array<string, mixed> $conversation Conversation.
+	 * @return bool
+	 */
+	private static function unanswered( array $conversation ): bool {
+		return 'bot' === (string) $conversation['status']
+			&& 0 === (int) $conversation['ticket_id']
+			&& ! Assistant::available()
+			&& ! ( Settings::get( 'human_enabled', true ) && Presence::team_online() );
+	}
+
+	/**
+	 * Nobody can answer: ask for an email address, or, when the chat is already a ticket, add the
+	 * visitor's words to that ticket so the team sees them and replies by email.
+	 *
+	 * @param array<string, mixed> $conversation Conversation.
+	 * @param string               $text         The visitor's new message ('' when none).
+	 * @return void
+	 */
+	private static function nobody_answers( array $conversation, string $text ): void {
+		$id     = (int) $conversation['id'];
+		$ticket = (int) $conversation['ticket_id'];
+		if ( $ticket > 0 && Tickets::get( $ticket ) ) {
+			if ( '' !== trim( $text ) ) {
+				Tickets::reply( $ticket, 'customer', $text, (int) wp_get_current_user()->ID, 'web' );
+			}
+			Conversations::set_status( $id, 'offline' );
+			/* translators: %d: ticket number. */
+			Conversations::add_message( $id, 'system', sprintf( __( 'This conversation is now ticket #%d. We will reply by email.', 'zinn-chat' ), $ticket ) );
+			return;
+		}
+		Conversations::add_message( $id, 'system', __( 'Nobody can answer in chat right now. Leave your email address and we will reply by email.', 'zinn-chat' ) );
 	}
 
 	/**
@@ -451,7 +492,7 @@ final class Rest {
 			} elseif ( Settings::get( 'human_enabled', true ) && Presence::team_online() ) {
 				self::hand_over( $conversation, $text );
 			} else {
-				Conversations::add_message( $id, 'system', __( 'Nobody can answer in chat right now. Leave your email address and we will reply by email.', 'zinn-chat' ) );
+				self::nobody_answers( $conversation, $text );
 			}
 		}
 		$state          = self::state( (array) Conversations::get( $id ), $after );
@@ -570,7 +611,7 @@ final class Rest {
 				$recent = Conversations::recent( $id, 1 );
 				self::hand_over( $conversation, (string) ( $recent[0]['body'] ?? '' ) );
 			} else {
-				Conversations::add_message( $id, 'system', __( 'Nobody can answer in chat right now. Leave your email address and we will reply by email.', 'zinn-chat' ) );
+				self::nobody_answers( $conversation, '' );
 			}
 		}
 		return new \WP_REST_Response( self::state( (array) Conversations::get( $id ), (int) $request->get_param( 'after' ) ) );
@@ -603,12 +644,14 @@ final class Rest {
 	 * @return \WP_REST_Response
 	 */
 	public static function chat_ticket( \WP_REST_Request $request ): \WP_REST_Response {
-		if ( ! self::open() || ! Settings::get( 'tickets_enabled', true ) ) {
+		$conversation = self::conversation( $request );
+		// A chat nobody can answer always takes an email address, even when the site does not take
+		// tickets: the team answers it from the Tickets screen.
+		if ( ! self::open() || ! ( Settings::get( 'tickets_enabled', true ) || ( $conversation && self::unanswered( $conversation ) ) ) ) {
 			return self::refuse( 'closed', __( 'Tickets are not available right now.', 'zinn-chat' ), 403 );
 		}
-		$conversation = self::conversation( $request );
-		$email        = sanitize_email( (string) $request->get_param( 'email' ) );
-		$refusal      = self::guard( $request, 'ticket', (string) $request->get_param( 'text' ), $email );
+		$email   = sanitize_email( (string) $request->get_param( 'email' ) );
+		$refusal = self::guard( $request, 'ticket', (string) $request->get_param( 'text' ), $email );
 		if ( $refusal ) {
 			return $refusal;
 		}

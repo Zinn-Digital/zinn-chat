@@ -10,7 +10,7 @@
 	var host = d.getElementById('zinn-chat-host');
 	if (!host || host.zc) { return; }
 	var c = host.zcConfig, root = host.zcRoot, S = null, t = {};
-	var token = read('zinn_chat_token'), after = 0, status = 'bot', timer = 0, typingSent = 0, busy = false, proof = '';
+	var token = read('zinn_chat_token'), after = 0, status = 'bot', timer = 0, typingSent = 0, busy = false, proof = '', emailAsked = false;
 	var el = {};
 
 	function read(k) { try { return w.sessionStorage.getItem(k) || w.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -245,7 +245,7 @@
 		el.actions.textContent = '';
 		offer = offer || {};
 		if ((offer.human || force) && S.human && S.online && status === 'bot') { button(t.human, human); }
-		if ((offer.ticket || force) && S.tickets && status !== 'offline') { button(t.ticket, ticketForm); }
+		if (((offer.ticket || force) && S.tickets || offer.email) && status !== 'offline') { button(t.ticket, ticketForm); }
 	}
 
 	function button(label, fn) { var b = h('button', '', label); b.type = 'button'; b.addEventListener('click', fn); el.actions.appendChild(b); }
@@ -280,7 +280,9 @@
 			var tmp = root.querySelector('[data-id="tmp"]'); if (tmp && r && r.ok) { tmp.remove(); }
 			el.typing.textContent = '';
 			apply(r);
-			el.input.focus();
+			// Nobody can answer (no assistant, nobody online): open the email form at once, never leave
+			// the visitor with only a note that nobody can answer.
+			if (r && r.offer && r.offer.email && !emailAsked) { emailAsked = true; ticketForm(); } else { el.input.focus(); }
 		});
 	}
 
@@ -330,6 +332,7 @@
 		el.form.appendChild(h('p', '', S.online ? t.ticket : t.offline));
 		var u = S.user || {};
 		var n = field(t.name, 'text', 'name', u.name), e = field(t.email, 'email', 'email', u.email), m = field(t.message, 'text', 'text', '', true);
+		m.required = !token;
 		var hp = h('input', 'hp'); hp.name = 'website'; hp.tabIndex = -1; hp.setAttribute('autocomplete', 'off'); hp.setAttribute('aria-hidden', 'true'); el.form.appendChild(hp);
 		var err = h('div', 'er'); el.form.appendChild(err);
 		var row = h('div', 'row'), ok = h('button', 'go', t.submit), no = h('button', 'ib', t.cancel);

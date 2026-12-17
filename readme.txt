@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.3
+Stable tag: 2.16.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,9 @@ Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can the
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.4 =
+* A chat nobody can answer (no assistant set up, nobody online) is never a dead end: the email form opens at once, even when the site does not take tickets, and the chat becomes a ticket your team answers by email. A later message in that chat is added to the ticket.
 
 = 2.16.3 =
 * Chat files on WordPress-run chats: a visitor can send a picture, PDF or text file. Each file is checked on your site first, then kept and scanned again on the Zinn Digital® chat service for your chat key, and served from there, never from your uploads folder. Needs a chat key.
