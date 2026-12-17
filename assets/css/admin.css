@@ -84,6 +84,7 @@
 .zc-msg.zc-system{align-self:center;background:none;border:0;color:#646970;font-size:12px}
 .zc-msg-meta{font-size:11px;color:#646970;margin-block-end:3px}
 .zc-msg-src a{display:block;font-size:12px}
+.zc-msg-img{display:block;max-inline-size:100%;max-block-size:240px;border-radius:6px}
 .zc-typing{min-block-size:18px;padding:0 10px;font-size:12px;color:#646970}
 .zc-reply{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-block-start:1px solid #f0f0f1;align-items:center}
 .zc-reply textarea{flex:1 1 100%;min-block-size:60px}

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07T21:03:09+00:00",
+    "translation-revision-date": "2026-12-17T04:51:17+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/pro__premium_only\/admin-pro.js",
     "domain": "messages",
@@ -8,7 +8,7 @@
             "": {
                 "domain": "messages",
                 "lang": "vi",
-                "plural-forms": "nplurals=1; plural=0;"
+                "plural-forms": "nplurals=2; plural=(n > 1);"
             },
             "Tickets": [
                 "Y\u00eau c\u1ea7u h\u1ed7 tr\u1ee3"
@@ -59,15 +59,19 @@
                 "Ch\u1ec9nh s\u1eeda"
             ],
             "%d second": [
+                "%d gi\u00e2y",
                 "%d gi\u00e2y"
             ],
             "%d minute": [
+                "%d ph\u00fat",
                 "%d ph\u00fat"
             ],
             "%d hour": [
+                "%d gi\u1edd",
                 "%d gi\u1edd"
             ],
             "%d day": [
+                "%d ng\u00e0y",
                 "%d ng\u00e0y"
             ],
             "This browser cannot receive push notifications here. On an iPhone, add the Inbox to your Home Screen first.": [

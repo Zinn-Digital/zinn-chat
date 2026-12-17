@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07T21:03:09+00:00",
+    "translation-revision-date": "2026-12-17T04:51:17+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/console.js",
     "domain": "messages",
@@ -231,6 +231,9 @@
             ],
             "No earlier chats, tickets or orders.": [
                 "K\u00f2 s\u00ed \u00e0w\u1ecdn \u00ecf\u1ecd\u0300r\u1ecd\u0300w\u00e9r\u1ecd\u0300, tik\u1eb9\u0301\u1eb9\u0300t\u00ec t\u00e0b\u00ed \u00e0w\u1ecdn \u00e0\u1e63\u1eb9 t\u1eb9\u0301l\u1eb9\u0300."
+            ],
+            "Refused: it looked unsafe": [
+                "K\u1ecd\u0300: \u00f3 d\u00e0b\u00ed al\u00e1\u00ecl\u00e9wu"
             ],
             "New ticket": [
                 "Tiki ti o tun"

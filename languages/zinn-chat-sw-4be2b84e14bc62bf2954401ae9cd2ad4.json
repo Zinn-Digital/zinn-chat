@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07T21:03:09+00:00",
+    "translation-revision-date": "2026-12-17T04:51:17+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/console.js",
     "domain": "messages",
@@ -231,6 +231,9 @@
             ],
             "No earlier chats, tickets or orders.": [
                 "Hakuna soga, tiketi au maagizo ya awali."
+            ],
+            "Refused: it looked unsafe": [
+                "Imekataliwa: ilionekana si salama"
             ],
             "New ticket": [
                 "Tiketi mpya"

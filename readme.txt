@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.2
+Stable tag: 2.16.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,10 @@ With Tranzly, your chat texts (greeting, offline message, chat title, agreement 
 
 No request is made on the chat's behalf until a visitor opens it, and the launcher cannot move your layout.
 
+= Can visitors send files in the chat? Where do the files go? =
+
+Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can then send a picture, a PDF or a text file of up to 10 MB with the paperclip. The file is checked on your site first, then sent to the Zinn Digital® service, which scans it for malware and keeps it; your site stores only its name and a reference. You and the visitor open it through a short-lived link. A file that looks unsafe is refused and never reaches you. Without a key the paperclip is not shown and no file leaves your site.
+
 == Screenshots ==
 
 1. The multi-chat Inbox: several chats at once, waiting visitors first.
@@ -164,6 +168,11 @@ No request is made on the chat's behalf until a visitor opens it, and the launch
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.3 =
+* Chat files on WordPress-run chats: a visitor can send a picture, PDF or text file. Each file is checked on your site first, then kept and scanned again on the Zinn Digital® chat service for your chat key, and served from there, never from your uploads folder. Needs a chat key.
+* Pictures sent in a chat show inside the message, for the visitor and in your Inbox.
+* A chat's files reach the chat service at once: the note that carries them is for your team and is not answered by the assistant, so no file is lost to a slow answer.
 
 = 2.16.2 =
 * Built-in file check: coding-standards fixes and a lighter chat widget.

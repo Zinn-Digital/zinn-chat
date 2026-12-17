@@ -145,7 +145,7 @@ final class Settings_Page {
 						'connected' => __( 'Zinn Digital® app', 'zinn-chat' ),
 					),
 				),
-				'public_key' => array( 'text', __( 'Zinn® widget key', 'zinn-chat' ), __( 'From the Zinn® app: Live chat, then your widget. Starts with zc_.', 'zinn-chat' ) ),
+				'public_key' => array( 'text', __( 'Zinn® widget key', 'zinn-chat' ), __( 'From the Zinn® app: Live chat, then your widget. Starts with zc_. Visitors can send files (pictures, PDFs, text) in the chat only when this key is set: each file is checked for malware and kept on the Zinn Digital® service.', 'zinn-chat' ) ),
 			),
 			'agents'    => array(
 				'mcp' => array( 'checkbox', __( 'Allow AI agents (MCP)', 'zinn-chat' ), __( 'Off: the tools below and their REST routes are not registered at all.', 'zinn-chat' ) ),

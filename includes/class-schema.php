@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Schema {
 
 	/** Bump with any change to the statements below or a new migrate() step. */
-	public const DB_VERSION = 2;
+	public const DB_VERSION = 3;
 
 	private const OPTION = 'zinn_chat_db';
 
@@ -130,6 +130,8 @@ final class Schema {
   unanswered tinyint(3) unsigned NOT NULL DEFAULT 0,
   unread smallint(5) unsigned NOT NULL DEFAULT 0,
   ticket_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  engine_conversation varchar(64) NOT NULL DEFAULT '',
+  engine_token varchar(255) NOT NULL DEFAULT '',
   rating tinyint(3) NOT NULL DEFAULT 0,
   input_tokens int(10) unsigned NOT NULL DEFAULT 0,
   output_tokens int(10) unsigned NOT NULL DEFAULT 0,
@@ -156,6 +158,7 @@ final class Schema {
   body mediumtext NOT NULL,
   user_id bigint(20) unsigned NOT NULL DEFAULT 0,
   sources longtext DEFAULT NULL,
+  files longtext DEFAULT NULL,
   created_at datetime NOT NULL,
   PRIMARY KEY  (id),
   KEY conversation (conversation_id,id)

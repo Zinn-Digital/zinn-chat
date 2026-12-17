@@ -44,6 +44,7 @@ final class Spam {
 			'message' => array( (int) Settings::get( 'rate_messages', 30 ), HOUR_IN_SECONDS ),
 			'chat'    => array( (int) Settings::get( 'rate_chats', 10 ), DAY_IN_SECONDS ),
 			'ticket'  => array( (int) Settings::get( 'rate_tickets', 5 ), DAY_IN_SECONDS ),
+			'file'    => array( 20, HOUR_IN_SECONDS ),
 		);
 		if ( ! isset( $limits[ $action ] ) || '' === $who ) {
 			return false;

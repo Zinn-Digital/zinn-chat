@@ -64,6 +64,8 @@ final class Rest {
 			'chat/close'      => array( 'close', 'owns_conversation' ),
 			'chat/rate'       => array( 'rate', 'owns_conversation' ),
 			'chat/transcript' => array( 'transcript', 'owns_conversation' ),
+			'chat/file'       => array( 'file_upload', 'owns_conversation' ),
+			'chat/file/link'  => array( 'file_link', 'owns_conversation' ),
 			'tickets/view'    => array( 'ticket_view', 'may_see_ticket' ),
 			'tickets/reply'   => array( 'ticket_reply', 'may_see_ticket' ),
 		);
@@ -284,6 +286,71 @@ final class Rest {
 			'agent_typing' => $typing,
 			'online'       => Presence::team_online(),
 			'offer'        => self::offer( $conversation ),
+			'files'        => Attachments\Relay::enabled(),
+		);
+	}
+
+	/**
+	 * The visitor sends one file (multipart field `file`). Checked here first, then kept on our
+	 * service (Attachments\Relay); the conversation gets a visitor message carrying it.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public static function file_upload( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( ! self::open() || ! Attachments\Relay::enabled() ) {
+			return self::refuse( 'files_off', __( 'Files cannot be sent in this chat.', 'zinn-chat' ), 403 );
+		}
+		$refusal = self::guard( $request, 'file' );
+		if ( $refusal ) {
+			return $refusal;
+		}
+		$conversation = self::conversation( $request );
+		$files        = $request->get_file_params();
+		$file         = is_array( $files['file'] ?? null ) ? $files['file'] : array();
+		$tmp          = (string) ( $file['tmp_name'] ?? '' );
+		$name         = sanitize_file_name( (string) ( $file['name'] ?? '' ) );
+		if ( ! $conversation || '' === $tmp || UPLOAD_ERR_OK !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) || ! is_uploaded_file( $tmp ) ) {
+			return self::refuse( 'empty', __( 'Please choose a file.', 'zinn-chat' ) );
+		}
+		$words = array(
+			'empty'       => __( 'Please choose a file.', 'zinn-chat' ),
+			'too_big'     => __( 'That file is too big: 10 MB at most.', 'zinn-chat' ),
+			'type'        => __( 'That type of file cannot be sent. Pictures, PDFs and text files can.', 'zinn-chat' ),
+			'unsafe'      => __( 'That file was refused: it looks unsafe.', 'zinn-chat' ),
+			'busy'        => __( 'Too many files at once. Please wait a moment and try again.', 'zinn-chat' ),
+			'unavailable' => __( 'The file could not be sent right now. Please try again.', 'zinn-chat' ),
+		);
+		$check = Attachments\Relay::precheck( $tmp, $name );
+		if ( ! $check['ok'] ) {
+			return self::refuse( $check['code'], $words[ $check['code'] ] ?? $words['unavailable'], 'unsafe' === $check['code'] ? 422 : 400 );
+		}
+		$sent = Attachments\Relay::send( $conversation, $tmp, $name, $check['mime'] );
+		if ( ! $sent['ok'] ) {
+			return self::refuse( $sent['code'], $words[ $sent['code'] ] ?? $words['unavailable'], 'unsafe' === $sent['code'] ? 422 : 400 );
+		}
+		Conversations::add_message( (int) $conversation['id'], 'visitor', $name, 0, array(), array( $sent['file'] ) );
+		$fresh = Conversations::get( (int) $conversation['id'] );
+		return new \WP_REST_Response( self::state( $fresh ? $fresh : $conversation, (int) $request->get_param( 'after' ) ), 201 );
+	}
+
+	/**
+	 * A fresh link to one file of the visitor's own conversation (24 h, served by our service).
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public static function file_link( \WP_REST_Request $request ): \WP_REST_Response {
+		$conversation = self::conversation( $request );
+		$url          = $conversation ? Attachments\Relay::fresh_link( $conversation, (string) $request->get_param( 'file' ) ) : '';
+		if ( '' === $url ) {
+			return self::refuse( 'gone', __( 'This file is not available.', 'zinn-chat' ), 404 );
+		}
+		return new \WP_REST_Response(
+			array(
+				'ok'  => true,
+				'url' => esc_url_raw( $url ),
+			)
 		);
 	}
 

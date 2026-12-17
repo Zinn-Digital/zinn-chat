@@ -22,6 +22,7 @@ return array(
 	'ZinnDigital\\ZinnChat\\Agent_Rest' => 'includes/class-agent-rest.php',
 	'ZinnDigital\\ZinnChat\\Assistant' => 'includes/class-assistant.php',
 	'ZinnDigital\\ZinnChat\\Attachments\\Builtin_Scanner' => 'includes/attachments/class-builtin-scanner.php',
+	'ZinnDigital\\ZinnChat\\Attachments\\Relay' => 'includes/attachments/class-relay.php',
 	'ZinnDigital\\ZinnChat\\Attachments\\Scanner' => 'includes/attachments/class-scanner.php',
 	'ZinnDigital\\ZinnChat\\Blocks' => 'includes/class-blocks.php',
 	'ZinnDigital\\ZinnChat\\Capabilities' => 'includes/class-capabilities.php',

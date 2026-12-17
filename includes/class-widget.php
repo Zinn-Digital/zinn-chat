@@ -146,6 +146,7 @@ final class Widget {
 			'branding'  => (bool) Settings::get( 'branding', true ),
 			'challenge' => Spam::challenge() ? Spam::challenge() : null,
 			'max'       => (int) Settings::get( 'max_chars', 2000 ),
+			'files'     => Attachments\Relay::enabled(),
 			'i18n'      => array(
 				'title'       => Settings::text( 'title' ),
 				'greeting'    => Settings::text( Assistant::available() ? 'greeting' : 'greeting_no_ai' ),
@@ -181,6 +182,9 @@ final class Widget {
 				'error'       => __( 'Something went wrong. Please try again.', 'zinn-chat' ),
 				'powered'     => __( 'Powered by Zinn® Chat', 'zinn-chat' ),
 				'newchat'     => __( 'Start a new chat', 'zinn-chat' ),
+				'attach'      => __( 'Attach a file', 'zinn-chat' ),
+				'uploading'   => __( 'Sending the file…', 'zinn-chat' ),
+				'refused'     => __( 'Refused', 'zinn-chat' ),
 			),
 		);
 		/**

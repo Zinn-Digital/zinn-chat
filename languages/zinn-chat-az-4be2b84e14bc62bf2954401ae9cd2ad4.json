@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07T21:03:09+00:00",
+    "translation-revision-date": "2026-12-17T04:51:18+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/console.js",
     "domain": "messages",
@@ -231,6 +231,9 @@
             ],
             "No earlier chats, tickets or orders.": [
                 "\u018fvv\u0259lki s\u00f6hb\u0259tl\u0259r, biletl\u0259r v\u0259 ya sifari\u015fl\u0259r yoxdur."
+            ],
+            "Refused: it looked unsafe": [
+                "\u0130mtina edildi: t\u0259hl\u00fck\u0259li g\u00f6r\u00fcn\u00fcrd\u00fc"
             ],
             "New ticket": [
                 "Yeni m\u00fcraci\u0259t"

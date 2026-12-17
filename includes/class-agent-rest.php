@@ -62,6 +62,7 @@ final class Agent_Rest {
 			array( 'agent/inbox', 'GET', 'inbox', $answer ),
 			array( 'agent/presence', 'POST', 'presence', $answer ),
 			array( 'agent/chat/(?P<id>\d+)', 'GET', 'chat', $answer ),
+			array( 'agent/chat/(?P<id>\d+)/file', 'GET', 'file', $answer ),
 			array( 'agent/chat/(?P<id>\d+)/take', 'POST', 'take', $answer ),
 			array( 'agent/chat/(?P<id>\d+)/reply', 'POST', 'reply', $answer ),
 			array( 'agent/chat/(?P<id>\d+)/typing', 'POST', 'typing', $answer ),
@@ -218,6 +219,27 @@ final class Agent_Rest {
 		 * @param array<string, mixed> $row  Conversation.
 		 */
 		return new \WP_REST_Response( array( 'ok' => true ) + (array) apply_filters( 'zinn_chat_agent_chat', $data, $row ) );
+	}
+
+	/**
+	 * GET agent/chat/{id}/file?file= — a fresh 24 h link to one file a visitor sent (kept on our
+	 * service, so the link is asked for when the agent opens it, never stored).
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public static function file( \WP_REST_Request $request ): \WP_REST_Response {
+		$row = Conversations::get( (int) $request['id'] );
+		$url = $row ? Attachments\Relay::fresh_link( $row, (string) $request->get_param( 'file' ) ) : '';
+		if ( '' === $url ) {
+			return self::missing();
+		}
+		return new \WP_REST_Response(
+			array(
+				'ok'  => true,
+				'url' => esc_url_raw( $url ),
+			)
+		);
 	}
 
 	/**

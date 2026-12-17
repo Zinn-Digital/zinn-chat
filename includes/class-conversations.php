@@ -184,9 +184,10 @@ final class Conversations {
 	 * @param string                          $body            Text.
 	 * @param int                             $user_id         Author (agents).
 	 * @param array<int, array<string,mixed>> $sources         Sources an AI answer used.
+	 * @param array<int, array<string,mixed>> $files           Chat files (Attachments\Relay records).
 	 * @return int Message id.
 	 */
-	public static function add_message( int $conversation_id, string $role, string $body, int $user_id = 0, array $sources = array() ): int {
+	public static function add_message( int $conversation_id, string $role, string $body, int $user_id = 0, array $sources = array(), array $files = array() ): int {
 		global $wpdb;
 		if ( ! in_array( $role, self::ROLES, true ) ) {
 			return 0;
@@ -201,6 +202,7 @@ final class Conversations {
 				'body'            => $body,
 				'user_id'         => $user_id,
 				'sources'         => $sources ? (string) wp_json_encode( $sources ) : null,
+				'files'           => $files ? (string) wp_json_encode( $files ) : null,
 				'created_at'      => $now,
 			)
 		);
@@ -290,6 +292,18 @@ final class Conversations {
 			'html'    => Util::render_text( (string) $row['body'] ),
 			'name'    => $name,
 			'sources' => $sources,
+			'files'   => array_map(
+				static function ( array $file ): array {
+					return array(
+						'id'    => (string) ( $file['id'] ?? '' ),
+						'name'  => (string) ( $file['name'] ?? '' ),
+						'mime'  => (string) ( $file['mime'] ?? '' ),
+						'size'  => (int) ( $file['size'] ?? 0 ),
+						'state' => (string) ( $file['state'] ?? '' ),
+					);
+				},
+				Attachments\Relay::files_of( $row )
+			),
 			'at'      => Util::iso( (string) $row['created_at'] ),
 		);
 	}

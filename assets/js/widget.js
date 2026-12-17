@@ -47,6 +47,7 @@
 		+ '.ty{font-size:12px;color:#57606a;padding:0 16px 6px;min-height:18px}'
 		+ '.ac{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0}.ac button{border:1px solid var(--c);color:var(--c);background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}'
 		+ '.ft{padding:10px 12px;border-top:1px solid #e6e8eb;display:flex;gap:8px;align-items:flex-end}'
+		+ '.ft .clip{align-self:center;font-size:18px}.ft .clip[hidden]{display:none}.fl{margin-block-start:6px;font-size:13px;overflow-wrap:anywhere}.fl .fi{display:block;max-inline-size:100%;max-block-size:240px;border-radius:8px}.fl a{color:inherit;text-decoration:underline}'
 		+ '.ft textarea{flex:1;resize:none;border:1px solid #d0d7de;border-radius:10px;padding:9px 10px;font-size:15px;max-height:120px;min-height:40px;color:#1f2328;background:#fff}'
 		+ '.go{background:var(--c);color:var(--t);border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}.go[disabled]{opacity:.5;cursor:default}'
 		+ '.cs{padding:8px 14px;font-size:12px;color:#57606a;border-top:1px solid #e6e8eb}.cs label{display:flex;gap:6px;align-items:flex-start}.cs a{color:#0b57d0}'
@@ -84,7 +85,13 @@
 		el.foot = h('div', 'ft');
 		el.input = h('textarea'); el.input.rows = 1;
 		el.send = h('button', 'go'); el.send.type = 'button';
+		el.clip = h('button', 'ib clip'); el.clip.type = 'button'; el.clip.textContent = '📎'; el.clip.hidden = true;
+		el.file = h('input'); el.file.type = 'file'; el.file.hidden = true;
+		el.file.accept = 'image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain';
+		el.foot.appendChild(el.clip); el.foot.appendChild(el.file);
 		el.foot.appendChild(el.input); el.foot.appendChild(el.send);
+		el.clip.addEventListener('click', function () { el.file.click(); });
+		el.file.addEventListener('change', upload);
 		p.appendChild(el.foot);
 		el.form = h('div', 'fm'); el.form.hidden = true; p.appendChild(el.form);
 		el.brand = h('div', 'br'); p.appendChild(el.brand);
@@ -105,6 +112,9 @@
 		el.min.setAttribute('aria-label', t.minimise);
 		el.menu.setAttribute('aria-label', t.transcript);
 		el.send.textContent = t.send;
+		clipState();
+		el.clip.setAttribute('aria-label', t.attach || '');
+		el.clip.title = t.attach || '';
 		el.input.setAttribute('aria-label', t.placeholder);
 		el.input.placeholder = t.placeholder;
 		el.input.maxLength = S.max || 2000;
@@ -160,7 +170,32 @@
 		if (m.role === 'ai' || m.role === 'agent') {
 			var who = h('div', 'who', m.role === 'ai' ? t.bot : (m.name || t.team)); b.appendChild(who);
 		}
-		var body = h('div'); linkify(body, m.text || ''); b.appendChild(body);
+		var hasFiles = m.files && m.files.length;
+		var body = h('div'); if (!hasFiles || (m.text && m.text !== m.files[0].name)) { linkify(body, m.text || ''); } b.appendChild(body);
+		if (hasFiles) {
+			m.files.forEach(function (f) {
+				var row = h('div', 'fl');
+				if (f.state === 'ready' && f.id) {
+					var a = h('a', '', '📎 ' + f.name); a.href = '#'; a.rel = 'noopener';
+					a.addEventListener('click', function (e) {
+						e.preventDefault();
+						api('chat/file/link', { file: f.id }, function (r) { if (r && r.ok && r.url) { w.open(r.url, '_blank', 'noopener'); } else if (r && r.message) { note(r.message); } });
+					});
+					row.appendChild(a);
+					// An image shows inside the message (one fresh signed link per image, asked once per bubble).
+					if (/^image\/(png|jpeg|gif|webp)$/.test(f.mime || '')) {
+						api('chat/file/link', { file: f.id }, function (r) {
+							if (!(r && r.ok && r.url && /^https:\/\//.test(r.url))) { return; }
+							var img = h('img', 'fi'); img.src = r.url; img.alt = f.name || ''; img.loading = 'lazy';
+							a.textContent = ''; a.appendChild(img);
+						});
+					}
+				} else {
+					row.textContent = '📎 ' + f.name + (f.state === 'refused' ? ' (' + (t.refused || '') + ')' : '');
+				}
+				b.appendChild(row);
+			});
+		}
 		if (m.sources && m.sources.length) {
 			var s = h('div', 'src', t.sources + ':');
 			m.sources.forEach(function (x) { var a = h('a', '', x.title || x.url); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; s.appendChild(a); });
@@ -194,6 +229,8 @@
 	function apply(r) {
 		if (!r || !r.ok) { if (r && r.message) { note(r.message); } return; }
 		if (r.token) { token = r.token; write('zinn_chat_token', token); renderConsent(); }
+		if (typeof r.files === 'boolean') { S.files = r.files; }
+		clipState();
 		(r.messages || []).forEach(function (m) { bubble(m); after = Math.max(after, m.id); });
 		status = r.status || status;
 		S.online = r.online; S.agent = r.agent;
@@ -245,6 +282,33 @@
 			apply(r);
 			el.input.focus();
 		});
+	}
+
+	// Files go on an open conversation (the route is owner-checked by its token), so the
+	// paperclip shows once the visitor has one and the site has a chat key.
+	function clipState() { if (el.clip) { el.clip.hidden = !(S && S.files && token); } }
+	function upload() {
+		var f = el.file.files && el.file.files[0];
+		el.file.value = '';
+		if (!f || busy || !token) { return; }
+		busy = true; el.send.disabled = true; el.clip.disabled = true;
+		el.typing.textContent = t.uploading || '';
+		var fd = new FormData();
+		fd.append('file', f, f.name);
+		fd.append('token', token);
+		fd.append('after', String(after));
+		if (c.lang) { fd.append('page_lang', c.lang); }
+		var x = new XMLHttpRequest();
+		x.open('POST', c.api + 'chat/file', true);
+		if (c.nonce) { x.setRequestHeader('X-WP-Nonce', c.nonce); }
+		function done(r) {
+			busy = false; el.send.disabled = false; el.clip.disabled = false;
+			el.typing.textContent = '';
+			apply(r);
+		}
+		x.onload = function () { var r = null; try { r = JSON.parse(x.responseText); } catch (e) {} done(r || { ok: false, message: t.error }); };
+		x.onerror = function () { done({ ok: false, message: t.error }); };
+		x.send(fd);
 	}
 
 	function typing() {

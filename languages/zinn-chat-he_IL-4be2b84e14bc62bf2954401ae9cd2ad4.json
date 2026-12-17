@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07T21:03:09+00:00",
+    "translation-revision-date": "2026-12-17T04:51:17+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/console.js",
     "domain": "messages",
@@ -231,6 +231,9 @@
             ],
             "No earlier chats, tickets or orders.": [
                 "\u05d0\u05d9\u05df \u05e6'\u05d0\u05d8\u05d9\u05dd, \u05e7\u05e8\u05d9\u05d0\u05d5\u05ea \u05e9\u05d9\u05e8\u05d5\u05ea \u05d0\u05d5 \u05d4\u05d6\u05de\u05e0\u05d5\u05ea \u05e7\u05d5\u05d3\u05de\u05d5\u05ea."
+            ],
+            "Refused: it looked unsafe": [
+                "\u05e0\u05d3\u05d7\u05d4: \u05d6\u05d4 \u05e0\u05e8\u05d0\u05d4 \u05dc\u05d0 \u05d1\u05d8\u05d5\u05d7"
             ],
             "New ticket": [
                 "\u05db\u05e8\u05d8\u05d9\u05e1\u05d9\u05d9\u05d4 \u05d7\u05d3\u05e9\u05d4"

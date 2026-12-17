@@ -362,6 +362,28 @@
 					m.sources.forEach(function (x) { var a = h('a', '', x.title || x.url); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; s.appendChild(a); });
 					b.appendChild(s);
 				}
+				(m.files || []).forEach(function (f) {
+					var row = h('div', 'zc-msg-file');
+					if (f.state === 'ready' && f.id) {
+						var a = h('a', '', '📎 ' + f.name); a.href = '#';
+						a.addEventListener('click', function (e) {
+							e.preventDefault();
+							api('agent/chat/' + id + '/file?file=' + encodeURIComponent(f.id)).then(function (r) { if (r && r.ok && r.url) { window.open(r.url, '_blank', 'noopener'); } }).catch(function () {});
+						});
+						row.appendChild(a);
+						// An image shows inside the message, as it does in the visitor's widget.
+						if (/^image\/(png|jpeg|gif|webp)$/.test(f.mime || '')) {
+							api('agent/chat/' + id + '/file?file=' + encodeURIComponent(f.id)).then(function (r) {
+								if (!(r && r.ok && r.url && /^https:\/\//.test(r.url))) { return; }
+								var img = h('img', 'zc-msg-img'); img.src = r.url; img.alt = f.name || ''; img.loading = 'lazy';
+								a.textContent = ''; a.appendChild(img);
+							}).catch(function () {});
+						}
+					} else {
+						row.textContent = '📎 ' + f.name + (f.state === 'refused' ? ' (' + __('Refused: it looked unsafe', 'zinn-chat') + ')' : '');
+					}
+					b.appendChild(row);
+				});
 				msgs.appendChild(b);
 			}
 
