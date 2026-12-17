@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-17T04:51:17+00:00",
+    "translation-revision-date": "2026-12-17T11:05:31+00:00",
     "generator": "WP-CLI\/2.12.0",
     "source": "assets\/js\/console.js",
     "domain": "messages",
@@ -231,6 +231,9 @@
             ],
             "No earlier chats, tickets or orders.": [
                 "Sem conversas, pedidos de suporte ou encomendas anteriores."
+            ],
+            "Refused: it looked unsafe": [
+                "Recusado: parecia inseguro"
             ],
             "New ticket": [
                 "Novo pedido de suporte"

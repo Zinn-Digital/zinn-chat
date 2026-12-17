@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zinn® Chat 2.16.4\n"
+"Project-Id-Version: Zinn® Chat 2.16.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zinn-chat\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T04:18:50+00:00\n"
+"POT-Creation-Date: 2026-12-17T10:59:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: zinn-chat\n"
@@ -54,7 +54,7 @@ msgstr ""
 #: includes/admin/class-admin.php:59
 #: includes/admin/class-tickets-page.php:32
 #: assets/js/console.js:124
-#: assets/js/console.js:441
+#: assets/js/console.js:449
 #: assets/pro__premium_only/admin-pro.js:355
 msgid "Tickets"
 msgstr ""
@@ -88,7 +88,7 @@ msgid "The AI assistant could not answer a visitor:"
 msgstr ""
 
 #: includes/admin/class-admin.php:216
-#: assets/js/console.js:616
+#: assets/js/console.js:624
 msgid "Fix it"
 msgstr ""
 
@@ -508,7 +508,7 @@ msgstr ""
 #: includes/ai-core/class-admin.php:59
 #: includes/ai-core/class-admin.php:60
 #: includes/ai-core/class-admin.php:120
-#: assets/js/console.js:618
+#: assets/js/console.js:626
 msgid "AI providers"
 msgstr ""
 
@@ -567,7 +567,7 @@ msgid "Customers see their tickets under Support in My Account, and the assistan
 msgstr ""
 
 #: includes/admin/class-setup-page.php:103
-#: assets/js/console.js:583
+#: assets/js/console.js:591
 msgid "Test the assistant"
 msgstr ""
 
@@ -821,9 +821,9 @@ msgstr ""
 #: includes/ai-core/class-admin.php:259
 #: includes/class-front-tickets.php:359
 #: includes/class-privacy.php:164
-#: assets/js/console.js:450
-#: assets/js/console.js:551
-#: assets/js/console.js:678
+#: assets/js/console.js:458
+#: assets/js/console.js:559
+#: assets/js/console.js:686
 msgid "Status"
 msgstr ""
 
@@ -1042,8 +1042,8 @@ msgstr ""
 
 #: includes/ai-core/class-admin.php:622
 #: includes/class-tickets.php:448
-#: assets/js/console.js:455
-#: assets/js/console.js:549
+#: assets/js/console.js:463
+#: assets/js/console.js:557
 #: assets/pro__premium_only/admin-pro.js:292
 msgid "Open"
 msgstr ""
@@ -1295,7 +1295,7 @@ msgid "Done"
 msgstr ""
 
 #. translators: %d: the WordPress chat conversation number.
-#: includes/attachments/class-relay.php:151
+#: includes/attachments/class-relay.php:174
 #, php-format
 msgid "Files sent in the WordPress chat, conversation #%d."
 msgstr ""
@@ -1342,6 +1342,7 @@ msgstr ""
 
 #. translators: %d: ticket number.
 #: includes/class-agent-rest.php:447
+#: includes/class-rest.php:408
 #, php-format
 msgid "This conversation is now ticket #%d. We will reply by email."
 msgstr ""
@@ -1427,7 +1428,7 @@ msgstr ""
 
 #. translators: %d: ticket number.
 #: includes/class-front-tickets.php:131
-#: includes/class-rest.php:769
+#: includes/class-rest.php:812
 #, php-format
 msgid "Thank you. Your request is ticket #%d. We have emailed you a link to follow it."
 msgstr ""
@@ -1437,7 +1438,7 @@ msgid "Your reply has been sent."
 msgstr ""
 
 #: includes/class-front-tickets.php:133
-#: includes/class-rest.php:883
+#: includes/class-rest.php:926
 msgid "If there is a request under that address, we have emailed you a new link."
 msgstr ""
 
@@ -1458,13 +1459,13 @@ msgid "You are sending messages too quickly. Please wait a little and try again.
 msgstr ""
 
 #: includes/class-front-tickets.php:137
-#: includes/class-rest.php:741
+#: includes/class-rest.php:784
 msgid "Please agree to the privacy notice to send your request."
 msgstr ""
 
 #: includes/class-front-tickets.php:138
-#: includes/class-rest.php:416
-#: includes/class-rest.php:738
+#: includes/class-rest.php:457
+#: includes/class-rest.php:781
 msgid "Please complete the check to show you are not a robot."
 msgstr ""
 
@@ -1485,8 +1486,8 @@ msgstr ""
 
 #: includes/class-front-tickets.php:273
 #: includes/class-front-tickets.php:359
-#: assets/js/console.js:450
-#: assets/js/console.js:498
+#: assets/js/console.js:458
+#: assets/js/console.js:506
 msgid "Subject"
 msgstr ""
 
@@ -1524,7 +1525,7 @@ msgid "You have no support requests yet."
 msgstr ""
 
 #: includes/class-front-tickets.php:359
-#: assets/js/console.js:450
+#: assets/js/console.js:458
 msgid "Updated"
 msgstr ""
 
@@ -1559,7 +1560,7 @@ msgid "Your reply"
 msgstr ""
 
 #: includes/class-front-tickets.php:416
-#: assets/js/console.js:525
+#: assets/js/console.js:533
 msgid "Send reply"
 msgstr ""
 
@@ -1703,8 +1704,8 @@ msgid "Email"
 msgstr ""
 
 #: includes/class-privacy.php:135
-#: assets/js/console.js:628
-#: assets/js/console.js:678
+#: assets/js/console.js:636
+#: assets/js/console.js:686
 msgid "Page"
 msgstr ""
 
@@ -1723,7 +1724,7 @@ msgid "Ticket"
 msgstr ""
 
 #: includes/class-privacy.php:160
-#: assets/js/console.js:546
+#: assets/js/console.js:554
 msgid "Opened"
 msgstr ""
 
@@ -1736,8 +1737,8 @@ msgid "If our AI assistant answers you, your message and passages from this webs
 msgstr ""
 
 #: includes/class-rest.php:186
-#: includes/class-rest.php:551
-#: includes/class-rest.php:565
+#: includes/class-rest.php:592
+#: includes/class-rest.php:606
 msgid "This chat has ended."
 msgstr ""
 
@@ -1774,52 +1775,51 @@ msgstr ""
 msgid "This file is not available."
 msgstr ""
 
-#: includes/class-rest.php:382
-#: includes/class-rest.php:397
-msgid "The chat is not available right now."
-msgstr ""
-
-#: includes/class-rest.php:401
-msgid "Please type a message."
-msgstr ""
-
-#: includes/class-rest.php:412
-msgid "Please agree to the privacy notice to start the chat."
-msgstr ""
-
-#: includes/class-rest.php:419
-msgid "You have started too many chats today. Please try again tomorrow or send us a ticket."
-msgstr ""
-
-#: includes/class-rest.php:438
-msgid "The chat could not be started. Please try again."
-msgstr ""
-
-#: includes/class-rest.php:454
-#: includes/class-rest.php:573
+#: includes/class-rest.php:411
 msgid "Nobody can answer in chat right now. Leave your email address and we will reply by email."
 msgstr ""
 
-#: includes/class-rest.php:484
+#: includes/class-rest.php:423
+#: includes/class-rest.php:438
+msgid "The chat is not available right now."
+msgstr ""
+
+#: includes/class-rest.php:442
+msgid "Please type a message."
+msgstr ""
+
+#: includes/class-rest.php:453
+msgid "Please agree to the privacy notice to start the chat."
+msgstr ""
+
+#: includes/class-rest.php:460
+msgid "You have started too many chats today. Please try again tomorrow or send us a ticket."
+msgstr ""
+
+#: includes/class-rest.php:479
+msgid "The chat could not be started. Please try again."
+msgstr ""
+
+#: includes/class-rest.php:525
 msgid "The assistant cannot answer right now. You can ask for a person or leave us a message."
 msgstr ""
 
-#: includes/class-rest.php:517
+#: includes/class-rest.php:558
 #: includes/pro__premium_only/class-persona.php:102
 msgid "We are putting you through to a person. Please stay on this page."
 msgstr ""
 
-#: includes/class-rest.php:607
-#: includes/class-rest.php:727
+#: includes/class-rest.php:651
+#: includes/class-rest.php:770
 msgid "Tickets are not available right now."
 msgstr ""
 
-#: includes/class-rest.php:620
+#: includes/class-rest.php:663
 #: assets/js/console.js:67
 msgid "Visitor"
 msgstr ""
 
-#: includes/class-rest.php:620
+#: includes/class-rest.php:663
 #: includes/pro__premium_only/class-agents.php:264
 #: includes/pro__premium_only/class-agents.php:305
 #: assets/pro__premium_only/admin-pro.js:227
@@ -1827,30 +1827,30 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: includes/class-rest.php:625
+#: includes/class-rest.php:668
 msgid "Chat so far:"
 msgstr ""
 
 #. translators: %d: ticket number.
-#: includes/class-rest.php:652
+#: includes/class-rest.php:695
 #, php-format
 msgid "Thank you. Your request is ticket #%d and we will reply by email."
 msgstr ""
 
-#: includes/class-rest.php:709
+#: includes/class-rest.php:752
 #: includes/pro__premium_only/class-agents.php:364
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-rest.php:785
+#: includes/class-rest.php:828
 msgid "This link is not valid."
 msgstr ""
 
-#: includes/class-rest.php:788
+#: includes/class-rest.php:831
 msgid "This link has expired. We can email you a new one."
 msgstr ""
 
-#: includes/class-rest.php:794
+#: includes/class-rest.php:837
 msgid "You cannot see this ticket."
 msgstr ""
 
@@ -1891,23 +1891,23 @@ msgid "The reply is empty."
 msgstr ""
 
 #: includes/class-tickets.php:450
-#: assets/js/console.js:455
-#: assets/js/console.js:549
+#: assets/js/console.js:463
+#: assets/js/console.js:557
 msgid "Waiting for customer"
 msgstr ""
 
 #: includes/class-tickets.php:452
 #: includes/pro__premium_only/class-hours.php:367
-#: assets/js/console.js:455
-#: assets/js/console.js:549
+#: assets/js/console.js:463
+#: assets/js/console.js:557
 msgid "Solved"
 msgstr ""
 
 #: includes/class-tickets.php:454
 #: assets/js/console.js:68
 #: assets/js/console.js:102
-#: assets/js/console.js:455
-#: assets/js/console.js:549
+#: assets/js/console.js:463
+#: assets/js/console.js:557
 msgid "Closed"
 msgstr ""
 
@@ -1964,7 +1964,7 @@ msgstr ""
 #: includes/class-widget.php:167
 #: includes/freemius-strings.php:479
 #: includes/freemius-strings.php:3447
-#: assets/js/console.js:505
+#: assets/js/console.js:513
 #: assets/js/discuss.js:155
 msgid "Cancel"
 msgstr ""
@@ -3255,7 +3255,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:852
 #: includes/freemius-strings.php:3718
-#: assets/js/console.js:542
+#: assets/js/console.js:550
 msgid "Details"
 msgstr ""
 
@@ -3958,7 +3958,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:1394
 #: includes/freemius-strings.php:4462
-#: assets/js/console.js:501
+#: assets/js/console.js:509
 msgid "Message"
 msgstr ""
 
@@ -5507,7 +5507,7 @@ msgstr ""
 
 #: includes/freemius-strings.php:2591
 #: includes/freemius-strings.php:5569
-#: assets/js/console.js:678
+#: assets/js/console.js:686
 msgid "Type"
 msgstr ""
 
@@ -6853,27 +6853,27 @@ msgstr ""
 
 #: includes/pro__premium_only/class-kb.php:897
 #: includes/pro__premium_only/class-kb.php:909
-#: assets/js/console.js:561
+#: assets/js/console.js:569
 msgid "Order"
 msgstr ""
 
 #: includes/pro__premium_only/class-pro-settings.php:291
-#: assets/js/console.js:553
+#: assets/js/console.js:561
 msgid "Low"
 msgstr ""
 
 #: includes/pro__premium_only/class-pro-settings.php:292
-#: assets/js/console.js:553
+#: assets/js/console.js:561
 msgid "Normal"
 msgstr ""
 
 #: includes/pro__premium_only/class-pro-settings.php:293
-#: assets/js/console.js:553
+#: assets/js/console.js:561
 msgid "High"
 msgstr ""
 
 #: includes/pro__premium_only/class-pro-settings.php:294
-#: assets/js/console.js:553
+#: assets/js/console.js:561
 msgid "Urgent"
 msgstr ""
 
@@ -7076,279 +7076,279 @@ msgstr ""
 msgid "No earlier chats, tickets or orders."
 msgstr ""
 
-#: assets/js/console.js:375
+#: assets/js/console.js:383
 msgid "Refused: it looked unsafe"
 msgstr ""
 
-#: assets/js/console.js:442
-#: assets/js/console.js:495
+#: assets/js/console.js:450
+#: assets/js/console.js:503
 msgid "New ticket"
 msgstr ""
 
-#: assets/js/console.js:445
+#: assets/js/console.js:453
 msgid "Search subject, email or number"
 msgstr ""
 
-#: assets/js/console.js:450
-#: assets/js/console.js:545
+#: assets/js/console.js:458
+#: assets/js/console.js:553
 msgid "Customer"
 msgstr ""
 
-#: assets/js/console.js:450
-#: assets/js/console.js:555
+#: assets/js/console.js:458
+#: assets/js/console.js:563
 msgid "Priority"
 msgstr ""
 
-#: assets/js/console.js:455
+#: assets/js/console.js:463
 msgid "Needs attention"
 msgstr ""
 
-#: assets/js/console.js:455
-#: assets/js/console.js:673
+#: assets/js/console.js:463
+#: assets/js/console.js:681
 #: assets/pro__premium_only/admin-pro.js:292
 msgid "All"
 msgstr ""
 
-#: assets/js/console.js:466
+#: assets/js/console.js:474
 msgid "No tickets."
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages
-#: assets/js/console.js:485
-#: assets/js/console.js:705
+#: assets/js/console.js:493
+#: assets/js/console.js:713
 #: assets/pro__premium_only/admin-pro.js:317
 #, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: assets/js/console.js:498
+#: assets/js/console.js:506
 msgid "Customer name"
 msgstr ""
 
-#: assets/js/console.js:498
+#: assets/js/console.js:506
 msgid "Customer email"
 msgstr ""
 
-#: assets/js/console.js:502
+#: assets/js/console.js:510
 msgid "Create ticket"
 msgstr ""
 
-#: assets/js/console.js:513
+#: assets/js/console.js:521
 msgid "All tickets"
 msgstr ""
 
-#: assets/js/console.js:521
+#: assets/js/console.js:529
 msgid "Write a reply…"
 msgstr ""
 
-#: assets/js/console.js:522
+#: assets/js/console.js:530
 msgid "Internal note (the customer does not see it)"
 msgstr ""
 
-#: assets/js/console.js:524
+#: assets/js/console.js:532
 msgid "then: waiting for customer"
 msgstr ""
 
-#: assets/js/console.js:524
+#: assets/js/console.js:532
 msgid "then: solved"
 msgstr ""
 
-#: assets/js/console.js:524
+#: assets/js/console.js:532
 msgid "then: keep open"
 msgstr ""
 
 #. translators: 1: ticket number, 2: ticket subject
-#: assets/js/console.js:533
+#: assets/js/console.js:541
 #, js-format
 msgid "#%1$d %2$s"
 msgstr ""
 
-#: assets/js/console.js:537
+#: assets/js/console.js:545
 msgid "by email"
 msgstr ""
 
-#: assets/js/console.js:537
+#: assets/js/console.js:545
 msgid "internal note"
 msgstr ""
 
-#: assets/js/console.js:547
+#: assets/js/console.js:555
 msgid "Channel"
 msgstr ""
 
-#: assets/js/console.js:556
+#: assets/js/console.js:564
 msgid "Nobody"
 msgstr ""
 
-#: assets/js/console.js:559
+#: assets/js/console.js:567
 msgid "Assigned to"
 msgstr ""
 
 #. translators: 1: order number, 2: order date, 3: order status
-#: assets/js/console.js:561
+#: assets/js/console.js:569
 #, js-format
 msgid "Order #%1$s · %2$s · %3$s"
 msgstr ""
 
-#: assets/js/console.js:564
+#: assets/js/console.js:572
 msgid "Delete ticket"
 msgstr ""
 
-#: assets/js/console.js:564
+#: assets/js/console.js:572
 msgid "Delete this ticket and all its messages?"
 msgstr ""
 
-#: assets/js/console.js:584
+#: assets/js/console.js:592
 msgid "Ask what your visitors ask. You see the answer and every page it found, with how well each matched, when it was last updated, and warnings for pages that look out of date. Fix a page, press Re-read, and ask again."
 msgstr ""
 
-#: assets/js/console.js:586
+#: assets/js/console.js:594
 msgid "For example: What is your returns policy?"
 msgstr ""
 
-#: assets/js/console.js:587
+#: assets/js/console.js:595
 msgid "Ask"
 msgstr ""
 
-#: assets/js/console.js:595
+#: assets/js/console.js:603
 msgid "Not updated for over a year"
 msgstr ""
 
 #. translators: %s: title of the newer page
-#: assets/js/console.js:597
+#: assets/js/console.js:605
 #, js-format
 msgid "A newer page covers the same subject: %s"
 msgstr ""
 
-#: assets/js/console.js:603
+#: assets/js/console.js:611
 msgid "Re-read ✓"
 msgstr ""
 
-#: assets/js/console.js:608
+#: assets/js/console.js:616
 msgid "Asking…"
 msgstr ""
 
 #. translators: 1: answer outcome, 2: search method, 3: tokens sent, 4: tokens received
-#: assets/js/console.js:613
+#: assets/js/console.js:621
 #, js-format
 msgid "Outcome: %1$s · Search: %2$s · Tokens: %3$d in, %4$d out"
 msgstr ""
 
-#: assets/js/console.js:613
+#: assets/js/console.js:621
 msgid "by meaning and words"
 msgstr ""
 
-#: assets/js/console.js:613
+#: assets/js/console.js:621
 msgid "by words only (no embedding key)"
 msgstr ""
 
-#: assets/js/console.js:613
+#: assets/js/console.js:621
 msgid "nothing indexed"
 msgstr ""
 
-#: assets/js/console.js:618
+#: assets/js/console.js:626
 msgid "The AI is not set up yet or could not answer."
 msgstr ""
 
 #. translators: %d: number of sources
-#: assets/js/console.js:624
+#: assets/js/console.js:632
 #, js-format
 msgid "Sources found (%d)"
 msgstr ""
 
-#: assets/js/console.js:625
+#: assets/js/console.js:633
 msgid "Nothing on the site matched. Add a page that answers this, or check the Site index settings."
 msgstr ""
 
-#: assets/js/console.js:628
+#: assets/js/console.js:636
 msgid "Score"
 msgstr ""
 
-#: assets/js/console.js:628
-#: assets/js/console.js:678
+#: assets/js/console.js:636
+#: assets/js/console.js:686
 msgid "Last updated"
 msgstr ""
 
-#: assets/js/console.js:628
+#: assets/js/console.js:636
 msgid "Passage"
 msgstr ""
 
-#: assets/js/console.js:641
-#: assets/js/console.js:692
+#: assets/js/console.js:649
+#: assets/js/console.js:700
 #: assets/pro__premium_only/admin-pro.js:274
 msgid "Edit"
 msgstr ""
 
-#: assets/js/console.js:642
-#: assets/js/console.js:694
+#: assets/js/console.js:650
+#: assets/js/console.js:702
 msgid "Re-read"
 msgstr ""
 
-#: assets/js/console.js:655
+#: assets/js/console.js:663
 msgid "What the assistant has read"
 msgstr ""
 
 #. translators: 1: pages read, 2: pages waiting, 3: pages with errors, 4: passages, 5: pages understood by meaning
-#: assets/js/console.js:658
+#: assets/js/console.js:666
 #, js-format
 msgid "%1$d pages read · %2$d waiting · %3$d with errors · %4$d passages · %5$d understood by meaning"
 msgstr ""
 
 #. translators: %s: the AI model that builds the search index, e.g. gemini/text-embedding-004/256
-#: assets/js/console.js:661
+#: assets/js/console.js:669
 #, js-format
 msgid "Embedding model: %s"
 msgstr ""
 
-#: assets/js/console.js:661
+#: assets/js/console.js:669
 msgid "No embedding model: search is by words only. Connect Google Gemini, OpenAI, Mistral or OpenRouter to search by meaning."
 msgstr ""
 
-#: assets/js/console.js:662
+#: assets/js/console.js:670
 msgid "Building meanings is paused:"
 msgstr ""
 
-#: assets/js/console.js:665
+#: assets/js/console.js:673
 msgid "Re-read the whole site"
 msgstr ""
 
-#: assets/js/console.js:666
+#: assets/js/console.js:674
 msgid "Rebuild all meanings"
 msgstr ""
 
-#: assets/js/console.js:670
+#: assets/js/console.js:678
 msgid "Filter by title or address"
 msgstr ""
 
-#: assets/js/console.js:673
-#: assets/js/console.js:678
+#: assets/js/console.js:681
+#: assets/js/console.js:686
 msgid "Read"
 msgstr ""
 
-#: assets/js/console.js:673
+#: assets/js/console.js:681
 msgid "Waiting"
 msgstr ""
 
-#: assets/js/console.js:673
+#: assets/js/console.js:681
 msgid "Errors"
 msgstr ""
 
-#: assets/js/console.js:678
+#: assets/js/console.js:686
 msgid "Passages"
 msgstr ""
 
-#: assets/js/console.js:687
+#: assets/js/console.js:695
 msgid "by meaning"
 msgstr ""
 
-#: assets/js/console.js:695
+#: assets/js/console.js:703
 msgid "Rebuild meaning"
 msgstr ""
 
-#: assets/js/console.js:695
+#: assets/js/console.js:703
 msgid "Done ✓"
 msgstr ""
 
-#: assets/js/console.js:695
+#: assets/js/console.js:703
 msgid "Failed"
 msgstr ""
 
