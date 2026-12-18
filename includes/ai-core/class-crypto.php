@@ -241,6 +241,34 @@ final class Crypto {
 
 	// dotorg-omit:begin
 	/**
+	 * Seal a plaintext key in the OLD format (`v1:`, salt-derived key), for an older copy of the
+	 * core booted on the same site that can open nothing else (Zinn Chat 2.10.x). Used only while
+	 * such a copy is booted (`Store::old_copy_booted()`); every newer copy opens it too.
+	 *
+	 * @param string $plain Plain API key.
+	 * @return string `v1:` + base64(nonce . ciphertext).
+	 */
+	public static function seal_legacy( string $plain ): string {
+		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		$box   = sodium_crypto_secretbox( $plain, $nonce, self::legacy_key() );
+
+		return self::LEGACY_PREFIX . sodium_bin2base64( $nonce . $box, SODIUM_BASE64_VARIANT_ORIGINAL );
+	}
+
+	/**
+	 * Can a copy's Crypto class open a `v2:` value? Copies from before the random key have no
+	 * `is_legacy()` (and their Core said 1.4.0 too, so the version cannot tell them apart).
+	 *
+	 * @param string $crypto_class A copy's Crypto class name.
+	 * @return bool
+	 */
+	public static function reads_current( string $crypto_class ): bool {
+		return class_exists( $crypto_class, false ) && method_exists( $crypto_class, 'is_legacy' );
+	}
+	// dotorg-omit:end
+
+	// dotorg-omit:begin
+	/**
 	 * The older key, derived from the site's salts. Only ever used to open a `v1:` value.
 	 *
 	 * @return string

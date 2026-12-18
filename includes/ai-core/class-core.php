@@ -123,6 +123,9 @@ final class Core {
 		add_action( 'rest_api_init', array( Rest::class, 'register_routes' ) );
 		add_action( self::CRON, array( Catalogue::class, 'refresh' ) );
 		add_action( 'admin_init', array( self::class, 'maintain' ) );
+		// Last, so an older or unpatched copy's own re-seal on admin_init cannot leave the shared key
+		// in a format a booted copy cannot open (Store::seal()).
+		add_action( 'admin_init', array( Store::class, 'reseal_legacy' ), PHP_INT_MAX );
 	}
 
 	/**
@@ -136,8 +139,6 @@ final class Core {
 
 		// A catalogue that arrived with a plugin update moves saved choices too (once per catalogue).
 		Catalogue::migrate();
-		// A key sealed by an older core moves to the random key here, never on a (public) read.
-		Store::reseal_legacy();
 		$wants = Catalogue::fetches();
 		$next  = wp_next_scheduled( self::CRON );
 		if ( $wants && false === $next ) {

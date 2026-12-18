@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.5
+Stable tag: 2.16.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,9 @@ Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can the
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.6 =
+* Fix: an older plugin on the same site that shares these AI settings keeps its AI key. While such a copy is active, the shared key stays in the format it can read.
 
 = 2.16.5 =
 * Translation template refreshed (string order only).
