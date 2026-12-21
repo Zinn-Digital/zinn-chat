@@ -63,6 +63,36 @@ final class Openai_Compatible extends Provider {
 	}
 
 	/**
+	 * Whether the model only runs at its default temperature (1.5.1).
+	 *
+	 * OpenAI's reasoning models (o-series, gpt-5, gpt-6) answer 400 "Unsupported value:
+	 * 'temperature'" to any value but the default, so Zinn Chat's 0.2 failed every answer on
+	 * them (ALERTTRIAGE r458, 2026-12-21). The provider spec lists them as a regex.
+	 *
+	 * @param string $model Model id.
+	 * @return bool
+	 */
+	private function fixed_temperature( string $model ): bool {
+		$pattern = (string) ( $this->spec['fixed_temperature_models'] ?? '' );
+		return '' !== $pattern && 1 === preg_match( '#' . $pattern . '#i', $model );
+	}
+
+	/**
+	 * Whether a failed answer is the provider refusing the temperature parameter (1.5.1).
+	 *
+	 * @param array<string, mixed> $response Raw response.
+	 * @return bool
+	 */
+	private static function temperature_refused( array $response ): bool {
+		if ( 400 !== (int) ( $response['status'] ?? 0 ) ) {
+			return false;
+		}
+		$json  = json_decode( (string) ( $response['body'] ?? '' ), true );
+		$error = is_array( $json ) && isset( $json['error'] ) && is_array( $json['error'] ) ? $json['error'] : array();
+		return 'temperature' === ( $error['param'] ?? null ) || ( isset( $error['message'] ) && str_contains( (string) $error['message'], "'temperature'" ) );
+	}
+
+	/**
 	 * {@inheritDoc}
 	 *
 	 * @param string                                           $key      API key.
@@ -99,7 +129,7 @@ final class Openai_Compatible extends Provider {
 		if ( isset( $options['max_tokens'] ) ) {
 			$body[ (string) ( $this->spec['max_tokens_param'] ?? 'max_tokens' ) ] = (int) $options['max_tokens'];
 		}
-		if ( isset( $options['temperature'] ) ) {
+		if ( isset( $options['temperature'] ) && ! $this->fixed_temperature( $model ) ) {
 			$body['temperature'] = (float) $options['temperature'];
 		}
 		if ( null !== $schema && 'json_schema' === $mode ) {
@@ -116,6 +146,11 @@ final class Openai_Compatible extends Provider {
 		}
 
 		list( $data, $response ) = $this->call( 'POST', (string) ( $this->spec['chat_path'] ?? '/chat/completions' ), $key, $body );
+		if ( null === $data && isset( $body['temperature'] ) && self::temperature_refused( $response ) ) {
+			// 1.5.1: a model the spec does not list refuses the temperature; its default answers.
+			unset( $body['temperature'] );
+			list( $data, $response ) = $this->call( 'POST', (string) ( $this->spec['chat_path'] ?? '/chat/completions' ), $key, $body );
+		}
 		if ( null === $data ) {
 			return Result::failed(
 				$response['status'] >= 200 && $response['status'] < 300 ? $this->unreadable( $response ) : Failure::from_response( $this->id, $response, $model ),

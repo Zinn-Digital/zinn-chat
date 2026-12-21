@@ -45,6 +45,7 @@ final class Client {
 			return $prepared;
 		}
 		list( $provider, $model, $context, $adapter ) = $prepared;
+		$raw = $messages;
 
 		// The host's own hook point (Core::boot `messages`): Page Builder Sandwich adds the site's
 		// brand kit here. Each copy calls only its own host, so no plugin changes another's requests.
@@ -52,6 +53,68 @@ final class Client {
 
 		$result = $adapter->generate( (string) Store::key( $provider ), $model, $messages, self::pass( $options, $context ) );
 		Core::policy()->record( $context, $result );
+
+		return self::fall_back( $result, $provider, $raw, $options );
+	}
+
+	/**
+	 * Failure classes another provider can answer for (1.5.0): the provider is down, cannot be
+	 * reached, refuses this key (billing, a bad key, its rate limit) or lost the model. Never a
+	 * refusal by the site's own policy, and never an unknown failure (it may be the request).
+	 *
+	 * @var string[]
+	 */
+	public const FAILOVER_KINDS = array( Failure::OUTAGE, Failure::UNREACHABLE, Failure::BILLING, Failure::INVALID_KEY, Failure::RATE_LIMITED, Failure::MODEL );
+
+	/**
+	 * Provider failover (1.5.0): when the chosen provider fails in a way another provider can
+	 * answer for, try each OTHER provider the site owner has connected, in the registry's order,
+	 * on that provider's cheapest recommended model for the task. A caller that names its own
+	 * `provider` is never moved. The first answer wins; when every one fails, the FIRST failure
+	 * is returned, so the site owner hears about the provider they chose. Each attempt passes the
+	 * policy (limits, roles) and is recorded in the usage log, exactly as `generate()` is.
+	 * Turn it off with the `zinn_ai_core_failover` filter (return false).
+	 *
+	 * @param Result               $result   The chosen provider's result.
+	 * @param string               $provider The chosen provider.
+	 * @param array<int, mixed>    $messages The caller's messages (before the host's hook).
+	 * @param array<string, mixed> $options  As `generate()`.
+	 * @return Result
+	 */
+	private static function fall_back( Result $result, string $provider, array $messages, array $options ): Result {
+		if ( $result->ok() || null === $result->failure || isset( $options['provider'] ) || ! in_array( $result->failure->kind, self::FAILOVER_KINDS, true ) ) {
+			return $result;
+		}
+		if ( ! (bool) apply_filters( 'zinn_ai_core_failover', true, $provider, $result->failure->kind ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the core's own hook family (zinn_ai_core_*), shared by every plugin that carries it.
+			return $result;
+		}
+		$task = in_array( $options['task'] ?? '', Store::TASKS, true ) ? (string) $options['task'] : 'general';
+		foreach ( array_keys( Registry::all() ) as $id ) {
+			$id = (string) $id;
+			if ( $id === $provider || Zinn::ID === $id || ! Store::configured( $id ) ) {
+				continue;
+			}
+			$pick     = Catalogue::recommended( $id, $task );
+			$prepared = self::prepare(
+				array_merge(
+					$options,
+					array(
+						'provider' => $id,
+						'model'    => (string) ( $pick['cheap'] ?? $pick['best'] ?? '' ),
+					)
+				)
+			);
+			if ( $prepared instanceof Result ) {
+				continue;
+			}
+			list( $next, $model, $context, $adapter ) = $prepared;
+
+			$retry = $adapter->generate( (string) Store::key( $next ), $model, Core::messages( $messages, $context ), self::pass( $options, $context ) );
+			Core::policy()->record( $context, $retry );
+			if ( $retry->ok() ) {
+				return $retry;
+			}
+		}
 
 		return $result;
 	}
@@ -103,9 +166,14 @@ final class Client {
 			if ( null !== $refusal ) {
 				$result = Result::failed( $refusal, $provider, $model );
 			} else {
-				$result = $adapter->generate( (string) Store::key( $provider ), $model, Core::messages( is_array( $item['messages'] ?? null ) ? $item['messages'] : array(), $context ), $pass );
+				$raw    = is_array( $item['messages'] ?? null ) ? $item['messages'] : array();
+				$result = $adapter->generate( (string) Store::key( $provider ), $model, Core::messages( $raw, $context ), $pass );
+				Core::policy()->record( $context, $result );
+				$result = self::fall_back( $result, $provider, $raw, $options );
 			}
-			Core::policy()->record( $context, $result );
+			if ( null !== $refusal ) {
+				Core::policy()->record( $context, $result );
+			}
 			$result->id = (string) ( $item['id'] ?? (string) $index );
 			$out[]      = $result;
 		}

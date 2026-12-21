@@ -10,6 +10,7 @@
 		"key_optional": false,
 		"key_prefix": "sk-",
 		"max_tokens_param": "max_completion_tokens",
+		"fixed_temperature_models": "^(o[0-9]|gpt-5|gpt-6)",
 		"key_url": "https://platform.openai.com/api-keys",
 		"billing_url": "https://platform.openai.com/settings/organization/billing/overview",
 		"status_url": "https://status.openai.com/",
