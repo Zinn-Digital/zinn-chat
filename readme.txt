@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.9
+Stable tag: 2.16.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,9 @@ Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can the
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.10 =
+* Translation template refreshed.
 
 = 2.16.9 =
 * AI answers on OpenAI's reasoning models (gpt-5, gpt-6, o-series) no longer fail: the model's default temperature is used, and a model that refuses a temperature is retried once without it.
