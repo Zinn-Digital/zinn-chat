@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.10
+Stable tag: 2.16.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,12 @@ Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can the
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.12 =
+* The AI visibility link in the Zinn® panel now goes straight to its page.
+
+= 2.16.11 =
+* The Zinn® panel lists our other products (SEO Autopilot, AI visibility, RankLume, Zinn® Campaigns, Zinn® Social, Zinn® Deploy, cloud servers, domains, Best Launch Directories) and the Zinn Hub® offer is named for the page it opens: buy and sell websites.
 
 = 2.16.10 =
 * Translation template refreshed.
