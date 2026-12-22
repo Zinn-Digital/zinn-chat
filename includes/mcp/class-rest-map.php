@@ -78,6 +78,11 @@ final class Rest_Map {
 				'capability'  => 'the REST route\'s own per-item permission check',
 			),
 			array(
+				'method' => 'GET',
+				'route'  => '/zinn-chat/v1/agent/chat/{id}/file',
+				'exempt' => 'opens a file a visitor attached, in the agent\'s own console beside the chat',
+			),
+			array(
 				'method'      => 'POST',
 				'route'       => '/zinn-chat/v1/agent/chat/{id}/reply',
 				'name'        => 'zinn-chat/reply-chat',
@@ -332,6 +337,16 @@ final class Rest_Map {
 			array(
 				'method' => 'POST',
 				'route'  => '/zinn-chat/v1/chat/close',
+				'exempt' => 'public visitor route: the chat widget or ticket form a visitor uses (token-scoped to their own conversation; an agent acting for a signed-in user has no business there)',
+			),
+			array(
+				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/chat/file',
+				'exempt' => 'public visitor route: the chat widget or ticket form a visitor uses (token-scoped to their own conversation; an agent acting for a signed-in user has no business there)',
+			),
+			array(
+				'method' => 'POST',
+				'route'  => '/zinn-chat/v1/chat/file/link',
 				'exempt' => 'public visitor route: the chat widget or ticket form a visitor uses (token-scoped to their own conversation; an agent acting for a signed-in user has no business there)',
 			),
 			array(
