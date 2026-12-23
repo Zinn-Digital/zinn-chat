@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T12:34:45+00:00\n"
+"POT-Creation-Date: 2026-12-23T00:28:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: zinn-chat\n"
@@ -6573,347 +6573,347 @@ msgstr ""
 msgid "Ends a chat; the visitor can still ask for the transcript."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:84
+#: includes/mcp/class-rest-map.php:89
 msgid "Reply in a chat"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:85
+#: includes/mcp/class-rest-map.php:90
 msgid "Sends a message to the visitor (text), or adds an internal note only agents see (note: true)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:93
+#: includes/mcp/class-rest-map.php:98
 msgid "Take a chat"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:94
+#: includes/mcp/class-rest-map.php:99
 msgid "Assigns a waiting chat to the signed-in agent, so the visitor talks to a person."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:102
+#: includes/mcp/class-rest-map.php:107
 msgid "Turn a chat into a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:103
+#: includes/mcp/class-rest-map.php:108
 msgid "Opens a ticket from a chat so it can be answered by email (needs the visitor's email address)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:136
+#: includes/mcp/class-rest-map.php:141
 msgid "List live chats"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:137
+#: includes/mcp/class-rest-map.php:142
 msgid "Lists the chats waiting, in progress and recently closed, with who is handling each."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:144
+#: includes/mcp/class-rest-map.php:149
 msgid "Which chats: active (default), with the AI assistant, closed, or all."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:152
+#: includes/mcp/class-rest-map.php:157
 msgid "List what the assistant knows"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:153
+#: includes/mcp/class-rest-map.php:158
 msgid "Lists the content the assistant answers from, with its index status, a page at a time."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:159
+#: includes/mcp/class-rest-map.php:164
 msgid "Words in the title or URL."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:164
+#: includes/mcp/class-rest-map.php:169
 msgid "Only items in this state; every state when omitted."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:169
-#: includes/mcp/class-rest-map.php:262
-#: includes/mcp/class-rest-map.php:494
+#: includes/mcp/class-rest-map.php:174
+#: includes/mcp/class-rest-map.php:267
+#: includes/mcp/class-rest-map.php:509
 msgid "Page number, from 1."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:177
+#: includes/mcp/class-rest-map.php:182
 msgid "Rebuild the assistant's search index"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:178
+#: includes/mcp/class-rest-map.php:183
 msgid "Rebuilds the search vectors for one item (item_id) or everything (all: true) (managers only)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:184
+#: includes/mcp/class-rest-map.php:189
 msgid "True: every indexed item; otherwise only item_id."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:188
-#: includes/mcp/class-rest-map.php:207
+#: includes/mcp/class-rest-map.php:193
+#: includes/mcp/class-rest-map.php:212
 msgid "ID of one indexed item."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:196
+#: includes/mcp/class-rest-map.php:201
 msgid "Re-read content into the assistant"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:197
+#: includes/mcp/class-rest-map.php:202
 msgid "Re-reads one item (item_id) or everything (all: true) into the assistant's index (managers only)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:203
+#: includes/mcp/class-rest-map.php:208
 msgid "True: the whole site; otherwise only item_id."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:230
+#: includes/mcp/class-rest-map.php:235
 msgid "Set your availability"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:231
+#: includes/mcp/class-rest-map.php:236
 msgid "Marks the signed-in agent available or away for new chats (away: true or false)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:237
+#: includes/mcp/class-rest-map.php:242
 msgid "True marks the agent away; False (default) available."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:245
+#: includes/mcp/class-rest-map.php:250
 msgid "List tickets"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:246
+#: includes/mcp/class-rest-map.php:251
 msgid "Lists support tickets, filtered by status or a search, a page at a time."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:253
+#: includes/mcp/class-rest-map.php:258
 msgid "Which tickets: active (open and pending, the default), one status, or all."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:257
+#: includes/mcp/class-rest-map.php:262
 msgid "Words in the subject, the customer's name or email."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:270
+#: includes/mcp/class-rest-map.php:275
 #: assets/js/console.js:322
 msgid "Open a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:271
+#: includes/mcp/class-rest-map.php:276
 msgid "Opens a ticket on a customer's behalf (their email, a subject and the first message)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:278
+#: includes/mcp/class-rest-map.php:283
 msgid "The customer's email address; replies go there."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:283
+#: includes/mcp/class-rest-map.php:288
 msgid "The ticket subject."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:288
+#: includes/mcp/class-rest-map.php:293
 msgid "The first message of the ticket."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:292
+#: includes/mcp/class-rest-map.php:297
 msgid "The customer's name."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:300
+#: includes/mcp/class-rest-map.php:305
 msgid "Delete a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:301
+#: includes/mcp/class-rest-map.php:306
 msgid "Deletes a ticket and its conversation for good (managers only)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:309
+#: includes/mcp/class-rest-map.php:314
 msgid "Read a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:310
+#: includes/mcp/class-rest-map.php:315
 msgid "Returns one ticket with its whole conversation, status, priority and assignee."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:318
+#: includes/mcp/class-rest-map.php:323
 msgid "Answer a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:319
+#: includes/mcp/class-rest-map.php:324
 msgid "Replies to the customer by email (text), or adds an internal note (note: true); status optionally changes the ticket's status."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:327
+#: includes/mcp/class-rest-map.php:332
 msgid "Change a ticket"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:328
+#: includes/mcp/class-rest-map.php:333
 msgid "Changes a ticket's status, priority or assignee."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:391
+#: includes/mcp/class-rest-map.php:406
 msgid "List saved replies (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:392
+#: includes/mcp/class-rest-map.php:407
 msgid "Lists the saved replies agents can insert, with their shortcuts."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:400
+#: includes/mcp/class-rest-map.php:415
 msgid "Save a saved reply (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:401
+#: includes/mcp/class-rest-map.php:416
 msgid "Creates or changes a saved reply (title, shortcut, body, department; id to change one)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:407
+#: includes/mcp/class-rest-map.php:422
 msgid "ID of the saved reply to change; a new one when omitted."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:412
+#: includes/mcp/class-rest-map.php:427
 msgid "The saved reply's title."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:417
+#: includes/mcp/class-rest-map.php:432
 msgid "The reply text."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:421
+#: includes/mcp/class-rest-map.php:436
 msgid "Short code agents type to insert it (letters, digits, - and _)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:425
+#: includes/mcp/class-rest-map.php:440
 msgid "Department it belongs to; every department when empty."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:433
+#: includes/mcp/class-rest-map.php:448
 msgid "Delete a saved reply (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:434
+#: includes/mcp/class-rest-map.php:449
 msgid "Deletes a saved reply."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:442
+#: includes/mcp/class-rest-map.php:457
 msgid "Fill in a saved reply (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:443
+#: includes/mcp/class-rest-map.php:458
 msgid "Returns a saved reply's text with its placeholders filled for one chat or ticket."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:451
+#: includes/mcp/class-rest-map.php:466
 msgid "Set a conversation's department and tags (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:452
+#: includes/mcp/class-rest-map.php:467
 msgid "Sets the department and tags of a chat or ticket (kind: chat or ticket; id)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:459
-#: includes/mcp/class-rest-map.php:624
-#: includes/mcp/class-rest-map.php:645
+#: includes/mcp/class-rest-map.php:474
+#: includes/mcp/class-rest-map.php:639
+#: includes/mcp/class-rest-map.php:660
 msgid "Whether id is a ticket (default) or a chat."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:464
-#: includes/mcp/class-rest-map.php:629
-#: includes/mcp/class-rest-map.php:650
+#: includes/mcp/class-rest-map.php:479
+#: includes/mcp/class-rest-map.php:644
+#: includes/mcp/class-rest-map.php:665
 msgid "ID of the ticket or chat."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:468
+#: includes/mcp/class-rest-map.php:483
 msgid "Department name; empty clears it."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:473
+#: includes/mcp/class-rest-map.php:488
 msgid "Tags, replacing the current ones."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:481
+#: includes/mcp/class-rest-map.php:496
 msgid "List unanswered questions (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:482
+#: includes/mcp/class-rest-map.php:497
 msgid "Lists the questions visitors asked that the knowledge base could not answer."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:489
+#: includes/mcp/class-rest-map.php:504
 msgid "Which gaps: open (default), drafted, answered, ignored or all."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:502
+#: includes/mcp/class-rest-map.php:517
 msgid "Draft help articles for unanswered questions (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:503
+#: includes/mcp/class-rest-map.php:518
 msgid "Writes draft knowledge-base articles answering the chosen questions (ids); they stay drafts."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:511
+#: includes/mcp/class-rest-map.php:526
 msgid "IDs of the knowledge gaps to cover in one draft."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:519
+#: includes/mcp/class-rest-map.php:534
 msgid "Mark unanswered questions (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:520
+#: includes/mcp/class-rest-map.php:535
 msgid "Marks unanswered questions as open, planned or dismissed (ids, status)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:528
+#: includes/mcp/class-rest-map.php:543
 msgid "IDs of the knowledge gaps."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:534
+#: includes/mcp/class-rest-map.php:549
 msgid "The new state of the gaps."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:547
+#: includes/mcp/class-rest-map.php:562
 msgid "Draft a help article from a ticket (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:548
+#: includes/mcp/class-rest-map.php:563
 msgid "Writes a draft knowledge-base article from a solved ticket; it stays a draft until a person publishes it."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:555
+#: includes/mcp/class-rest-map.php:570
 msgid "ID of the solved ticket the article is drafted from."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:563
+#: includes/mcp/class-rest-map.php:578
 msgid "Search the knowledge base (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:564
+#: includes/mcp/class-rest-map.php:579
 msgid "Finds help articles to link in a reply (q: the search)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:571
+#: includes/mcp/class-rest-map.php:586
 msgid "Words to search the help articles for."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:599
+#: includes/mcp/class-rest-map.php:614
 msgid "Read support statistics (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:600
+#: includes/mcp/class-rest-map.php:615
 msgid "Returns chat and ticket numbers, response times and ratings for the last N days (days)."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:608
+#: includes/mcp/class-rest-map.php:623
 msgid "How many days back the report covers; 30 when omitted."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:616
+#: includes/mcp/class-rest-map.php:631
 msgid "Draft a reply with AI (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:617
+#: includes/mcp/class-rest-map.php:632
 msgid "Drafts a reply to a chat or ticket from the site's content; nothing is sent."
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:637
+#: includes/mcp/class-rest-map.php:652
 msgid "Summarise a conversation with AI (Pro)"
 msgstr ""
 
-#: includes/mcp/class-rest-map.php:638
+#: includes/mcp/class-rest-map.php:653
 msgid "Summarises a chat or ticket in a few lines."
 msgstr ""
 
