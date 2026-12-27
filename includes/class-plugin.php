@@ -99,7 +99,11 @@ final class Plugin {
 		// WordPress.org build, which removes these lines.
 		( new \Zinn_Chat_Updater( ZINN_CHAT_FILE, ZINN_CHAT_VERSION ) )->register();
 
+		// dotorg-omit:begin
+		// Zinn Chat Pro is its own package and starts here. The WordPress.org build removes this
+		// region: that package has no Pro code and nothing that looks for any.
 		self::load_pro();
+		// dotorg-omit:end
 
 		/**
 		 * Zinn Chat has loaded (the extension point for add-ons).
@@ -107,29 +111,28 @@ final class Plugin {
 		do_action( 'zinn_chat_loaded' );
 	}
 
+	// dotorg-omit:begin
+
 	/**
 	 * Load the Pro layer when licensed.
 	 *
 	 * @return void
 	 */
 	private static function load_pro(): void {
-		// The path is split so the premium-only token never appears in a file of the free package
-		// (Freemius strips such calls, and a free file must carry none: build-plugin.php checks).
-		$pro = __DIR__ . '/pro_' . '_premium_only/class-pro.php'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-		if ( ! is_readable( $pro ) ) {
+		$dir = __DIR__ . '/pro__premium_only';
+		if ( ! is_readable( $dir . '/class-pro.php' ) ) {
 			return;
 		}
-		// The premium package says when Pro stopped (a trial ended unpaid) instead of going quiet.
-		require_once dirname( $pro ) . '/class-lapse.php';
+		// The Pro package says when Pro stopped (a trial ended unpaid) instead of going quiet.
+		require_once $dir . '/class-lapse.php';
 		$on = self::is_pro();
-		call_user_func( array( __NAMESPACE__ . '\\Pro\\Lapse', 'boot' ), $on );
+		Pro\Lapse::boot( $on );
 		if ( $on ) {
-			require_once $pro;
-			if ( class_exists( __NAMESPACE__ . '\\Pro\\Pro' ) ) {
-				call_user_func( array( __NAMESPACE__ . '\\Pro\\Pro', 'init' ) );
-			}
+			require_once $dir . '/class-pro.php';
+			Pro\Pro::init();
 		}
 	}
+	// dotorg-omit:end
 
 	/**
 	 * Activation.

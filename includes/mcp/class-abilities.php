@@ -177,13 +177,10 @@ final class Abilities {
 		require_once __DIR__ . '/class-rest-map.php';
 		Rest_Bridge::register( Rest_Map::entries(), self::CATEGORY );
 
-		// ⛔ The premium abilities load only when their file ships AND the licence allows it; the
-		// directory name is split so the free package never carries the premium token.
-		$pro = __DIR__ . '/pro_' . '_premium_only/class-pro-abilities.php'; // phpcs:ignore Generic.Strings.UnnecessaryStringConcat.Found -- deliberate split, see above.
-		if ( is_readable( $pro ) && Plugin::is_pro() ) {
-			require_once $pro;
-			Pro\Pro_Abilities::register();
-		}
+		/**
+		 * Fires when Zinn Chat has registered its abilities, so an add-on can add its own.
+		 */
+		do_action( 'zinn_chat_abilities_registered' );
 	}
 
 	/**
