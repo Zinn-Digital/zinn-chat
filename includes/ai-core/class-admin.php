@@ -374,7 +374,7 @@ final class Admin {
 				}
 				$marked = Catalogue::recommended( $id, $task );
 				echo '<optgroup label="' . esc_attr( (string) ( $spec['label'] ?? $id ) ) . '">';
-				foreach ( Models::choices( $id ) as $choice ) {
+				foreach ( Models::with_chosen( Models::choices( $id ), $id, $current ) as $choice ) {
 					$value = $id . '|' . $choice['id'];
 					$star  = in_array( $choice['id'], $marked, true ) ? '★ ' : '';
 					$tag   = array_search( $choice['id'], $marked, true );
@@ -407,7 +407,7 @@ final class Admin {
 			}
 			$groups[ $id ] = array(
 				'label'  => (string) ( $spec['label'] ?? $id ),
-				'models' => Models::image_choices( $id ),
+				'models' => Models::with_chosen( Models::image_choices( $id ), $id, $current ),
 			);
 		}
 		echo '<tr><th scope="row"><label for="zinn-ai-task-images">' . esc_html__( 'Images', 'zinn-chat' ) . '</label></th><td>';
@@ -442,7 +442,7 @@ final class Admin {
 			}
 			$groups[ $id ] = array(
 				'label'  => (string) ( $spec['label'] ?? $id ),
-				'models' => Models::embedding_choices( $id ),
+				'models' => Models::with_chosen( Models::embedding_choices( $id ), $id, $current ),
 			);
 		}
 		echo '<tr><th scope="row"><label for="zinn-ai-task-embeddings">' . esc_html__( 'Site search (embeddings)', 'zinn-chat' ) . '</label></th><td>';

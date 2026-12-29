@@ -136,6 +136,39 @@ final class Models {
 	}
 
 	/**
+	 * A list of choices that always holds the model the site owner chose earlier (1.5.2).
+	 *
+	 * ⛔ A model can drop out of the lists (a newer catalogue no longer names it, the provider's live
+	 * list is not cached) while it is still the stored choice and still answers. Without its own line
+	 * the settings screen showed "Recommended", and saving that screen for any other reason replaced
+	 * the choice. It is added last, so nothing recommends it.
+	 *
+	 * @param array<int, array<string, mixed>>         $choices  What the screen offers for this provider.
+	 * @param string                                   $provider Provider id.
+	 * @param array{provider?: string, model?: string} $chosen   The stored choice.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function with_chosen( array $choices, string $provider, array $chosen ): array {
+		$model = (string) ( $chosen['model'] ?? '' );
+		if ( '' === $model || ( $chosen['provider'] ?? '' ) !== $provider || in_array( $model, array_map( 'strval', array_column( $choices, 'id' ) ), true ) ) {
+			return $choices;
+		}
+		$label = $model;
+		foreach ( array_merge( Catalogue::models( $provider ), Catalogue::image_models( $provider ) ) as $row ) {
+			if ( ( $row['id'] ?? '' ) === $model ) {
+				$label = (string) ( $row['label'] ?? $model );
+			}
+		}
+		$choices[] = array(
+			'id'     => $model,
+			'label'  => $label,
+			'source' => 'chosen',
+		);
+
+		return $choices;
+	}
+
+	/**
 	 * Image models a provider's key can use, newest first, cached like the text list (1.1.0).
 	 *
 	 * @param string $provider Provider id.
