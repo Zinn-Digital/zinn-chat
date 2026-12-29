@@ -166,12 +166,29 @@ final class Plugin {
 	}
 
 	/**
+	 * Whether another edition (free or Pro) is still installed next to this one, switched on or not.
+	 * The editions share their settings and content, so only the last one removed may clean up.
+	 *
+	 * The folder name does not matter, and the files are read from disk: WordPress caches its list
+	 * of plugins while it deletes several at once.
+	 *
+	 * @param string $plugins_dir The site's plugin directory.
+	 * @return bool
+	 */
+	public static function other_edition_installed( string $plugins_dir ): bool {
+		return count( (array) glob( $plugins_dir . '/*/zinn-chat.php' ) ) > 1;
+	}
+
+	/**
 	 * Uninstall: remove everything this plugin stored — its tables, options, capabilities and
 	 * scheduled work. (WordPress calls this only when the owner deletes the plugin.)
 	 *
 	 * @return void
 	 */
 	public static function uninstall(): void {
+		if ( self::other_edition_installed( WP_PLUGIN_DIR ) ) {
+			return;
+		}
 		self::deactivate();
 		Schema::drop();
 		Capabilities::revoke();
