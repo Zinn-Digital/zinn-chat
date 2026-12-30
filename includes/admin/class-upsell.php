@@ -74,6 +74,11 @@ final class Upsell {
 		echo '</ul><p>';
 		/* translators: 1: monthly price in US dollars, 2: yearly price in US dollars. */
 		echo esc_html( sprintf( __( 'From $%1$d a month or $%2$d a year for one site.', 'zinn-chat' ), self::PRICES['personal'][0], self::PRICES['personal'][1] ) );
-		echo '</p><p><a class="button button-primary" href="' . esc_url( $fs->get_trial_url() ) . '">' . esc_html__( 'Try Pro free for 14 days', 'zinn-chat' ) . '</a> <a class="button" href="' . esc_url( $fs->get_upgrade_url() ) . '">' . esc_html__( 'See plans', 'zinn-chat' ) . '</a></p><p class="description">' . esc_html__( 'No card needed for the trial.', 'zinn-chat' ) . '</p></div>';
+		echo '</p><p><a class="button button-primary" href="' . esc_url( $fs->get_trial_url() ) . '">' . esc_html__( 'Try Pro free for 14 days', 'zinn-chat' ) . '</a> <a class="button" href="' . esc_url( $fs->get_upgrade_url() ) . '">' . esc_html__( 'See plans', 'zinn-chat' ) . '</a></p><p class="description">' . esc_html__( 'No card needed for the trial.', 'zinn-chat' ) . '</p>';
+		// dotorg-omit:begin
+		// The free edition has no key field, so a buyer is told here where the key goes.
+		echo '<h3>' . esc_html__( 'Already bought Pro?', 'zinn-chat' ) . '</h3><p>' . esc_html__( 'Pro is a separate plugin. Download its zip file where you got your licence key, in your email or on your welcome page. Add it under Plugins, Add Plugin, Upload Plugin and activate it. Then open it: the first screen asks for your key. You do not need a card.', 'zinn-chat' ) . '</p>';
+		// dotorg-omit:end
+		echo '</div>';
 	}
 }
