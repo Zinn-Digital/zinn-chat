@@ -7,7 +7,7 @@ Tags: live chat, helpdesk, support tickets, ai chatbot, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.16.20
+Stable tag: 2.16.21
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,9 @@ Yes, once you add a Zinn® widget key (Zinn® Chat, Settings). A visitor can the
 5. The Setup checklist.
 
 == Changelog ==
+
+= 2.16.21 =
+* The Zinn® Deploy line in our product list says what is free: your first app.
 
 = 2.16.20 =
 * The free version from zinndigital.com now says where to enter your key when you have already bought Pro.
